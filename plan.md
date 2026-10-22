@@ -30,6 +30,5 @@ Transfers available:
 **Mobile to PC**
 
 - Connect the devices using the **magic link** or QR code.
-- Open the **AirTab** web app on mobile and paste the link
-
-## Working / Architecture
+- Add the app to `home screen` for easy access.
+- 
