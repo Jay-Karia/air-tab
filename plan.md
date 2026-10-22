@@ -31,4 +31,3 @@ Transfers available:
 
 - Connect the devices using the **magic link** or QR code.
 - Add the app to `home screen` for easy access.
-- 
