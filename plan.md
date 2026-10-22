@@ -31,3 +31,13 @@ Transfers available:
 
 - Connect the devices using the **magic link** or QR code.
 - Add the app to `home screen` for easy access.
+- When the link is opened, click on `Share` button and select the AirTab app to send the tab to the connected PC.
+
+## MVP Features
+
+- **Pairing**: PC extension generates a **magic link** or QR code to connect devices. Which will be then opened on the mobile device to connect.
+- **Send Tab**: User can send the tab from PC to mobile.
+- **Receive Tab**: User can receive the notification when the tab was shared from PC.
+- **Mobile to PC**: User can send the tab from mobile to PC.
+
+Only 1-1 pairing is supported in the MVP.
