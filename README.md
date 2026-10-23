@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/icon.png" width="80" alt="AirTab Logo" />
+<img src="./assets/logo.png" width="80" alt="AirTab Logo" />
 <br>
 
 # AirTab
