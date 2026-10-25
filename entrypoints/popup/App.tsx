@@ -8,7 +8,9 @@ function App() {
             <div className="header">
                 <div className="logo-container">
                     <img src={blackAndWhiteLogo} alt="Logo" className="logo" />
-                    <h2>airtab</h2>
+                    <h2 className="scroll-m-20 text-center text-xl font-extrabold tracking-tight text-balance">
+                        airtab
+                    </h2>
                 </div>
                 <div className="version-container">
                     <span id="version-number" className="version">
@@ -17,7 +19,6 @@ function App() {
                 </div>
             </div>
             <hr className="divider" />
-            <Button>Button</Button>
             <div id="container"></div>
         </div>
     );
