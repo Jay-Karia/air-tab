@@ -1,3 +1,10 @@
-# WXT + React
+<div align="center">
 
-This template should help get you started developing with React in WXT.
+<img src="./assets/logo.png" width="80" alt="AirTab Logo" />
+
+
+# AirTab
+
+
+Send tabs **to any** browser on **any** device. <br>
+A simple device setup is required and then you are just one click away from sending tabs to any device.
