@@ -1,13 +1,28 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AirTab</title>
-    <meta name="manifest.type" content="browser_action" />
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="./main.ts"></script>
-  </body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>AirTab</title>
+        <meta name="manifest.type" content="browser_action" />
+    </head>
+    <body>
+        <div id="app">
+            <div class="header">
+                <div class="logo-container">
+                    <img
+                        class="logo"
+                        src="../../assets/logo-bnw.png"
+                        alt="AirTab Logo"
+                    />
+                    <h2>airtab</h2>
+                </div>
+                <div class="version-container">
+                    <span class="version">v0.1.0</span>
+                </div>
+            </div>
+            <hr class="divider" />
+        </div>
+        <script type="module" src="./main.ts"></script>
+    </body>
 </html>
