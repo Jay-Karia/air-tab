@@ -39,6 +39,8 @@ h1 {
     padding: 1rem;
     text-align: start;
     width: 100%;
+    /* width: 500px; */
+    aspect-ratio: 1;
 }
 
 .logo {
