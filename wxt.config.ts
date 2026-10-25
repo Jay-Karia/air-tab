@@ -1,4 +1,5 @@
 import { defineConfig } from "wxt";
+import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
     outDir: "dist",
@@ -10,4 +11,7 @@ export default defineConfig({
     manifest: {
         name: "AirTab",
     },
+    vite: () => ({
+        plugins: [tailwindcss()],
+    })
 });
