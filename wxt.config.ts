@@ -1,13 +1,6 @@
 import { defineConfig } from 'wxt';
 
+// See https://wxt.dev/api/reference/wxt/interfaces/inlineconfig.html
 export default defineConfig({
-  outDir: "dist",
-  modules: ["@wxt-dev/auto-icons"],
-  autoIcons: {
-    developmentIndicator: false,
-    baseIconPath: "./assets/logo.png",
-  },
-  manifest: {
-    name: "AirTab",
-  }
+  modules: ['@wxt-dev/module-react'],
 });
