@@ -1,10 +1,12 @@
 import "./App.css";
+import blackAndWhiteLogo from "../../assets/logo-bnw.png"
 
 function App() {
     return (
         <div >
             <div className="header">
                 <div className="logo-container">
+                    <img src={blackAndWhiteLogo} alt="Logo" className="logo" />
                     <h2>airtab</h2>
                 </div>
                 <div className="version-container">
