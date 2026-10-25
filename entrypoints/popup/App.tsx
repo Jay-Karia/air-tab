@@ -1,9 +1,10 @@
 import "./App.css";
-import blackAndWhiteLogo from "../../assets/logo-bnw.png"
+import blackAndWhiteLogo from "../../assets/logo-bnw.png";
+import { Button } from "@/components/ui/button";
 
 function App() {
     return (
-        <div >
+        <div>
             <div className="header">
                 <div className="logo-container">
                     <img src={blackAndWhiteLogo} alt="Logo" className="logo" />
@@ -16,6 +17,7 @@ function App() {
                 </div>
             </div>
             <hr className="divider" />
+            <Button>Button</Button>
             <div id="container"></div>
         </div>
     );
