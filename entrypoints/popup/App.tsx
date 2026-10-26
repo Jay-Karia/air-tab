@@ -1,7 +1,6 @@
 import "./App.css";
 import blackAndWhiteLogo from "../../assets/logo-bnw.png";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator"
 
 function App() {
     return (
@@ -19,8 +18,7 @@ function App() {
                     </span>
                 </div>
             </div>
-            {/* <hr className="divider" /> */}
-            <Separator />
+            <hr className="divider" />
             <div id="container"></div>
         </div>
     );
