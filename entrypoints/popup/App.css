@@ -3,9 +3,9 @@
     line-height: 1.5;
     font-weight: 400;
 
-    color-scheme: light dark;
-    color: rgba(255, 255, 255, 0.87);
-    background-color: #242424;
+    color-scheme: dark;
+    color: var(--foreground);
+    background-color: var(--background);
 
     font-synthesis: none;
     text-rendering: optimizeLegibility;
@@ -16,17 +16,15 @@
 
 a {
     font-weight: 500;
-    color: #646cff;
+    color: var(--foreground);
     text-decoration: inherit;
 }
-a:hover {
-    color: #535bf2;
-}
-
 body {
     margin: 0;
     display: flex;
     min-width: 320px;
+    color: var(--foreground);
+    background-color: var(--background);
 }
 
 h1 {
@@ -67,18 +65,5 @@ h1 {
 
 .version {
     font-size: 0.8rem;
-    color: rgba(255, 255, 255, 0.5);
-}
-
-@media (prefers-color-scheme: light) {
-    :root {
-        color: #213547;
-        background-color: #ffffff;
-    }
-    a:hover {
-        color: #747bff;
-    }
-    button {
-        background-color: #f9f9f9;
-    }
+    color: var(--muted-foreground);
 }
