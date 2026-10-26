@@ -1,10 +1,19 @@
 import "./App.css";
 import blackAndWhiteLogo from "../../assets/logo-bnw.png";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import NoDeviceConnected from "@/components/no-device";
+import { IconBrandGithubFilled } from "@tabler/icons-react";
+import { IconBookFilled } from "@tabler/icons-react";
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { Button } from "@/components/ui/button";
 
 function App() {
     return (
-        <Card className="w-full max-w-sm h-full">
+        <Card className="w-full max-w-sm h-full card">
             <CardContent>
                 <div>
                     <div className="header">
@@ -26,9 +35,52 @@ function App() {
                     </div>
                 </div>
             </CardContent>
-            <CardFooter className="flex-col gap-2">
-                <div id="container"></div>
+            <CardFooter className="flex-col gap-2 footer">
+                <div className="container">
+                    <NoDeviceConnected />
+                </div>
             </CardFooter>
+            <div className="bottom-container">
+                <Tooltip>
+                    <TooltipTrigger>
+                        <a
+                            href="https://github.com/Jay-Karia/air-tab"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <IconBrandGithubFilled
+                                className="footer-icon"
+                                color="#d9d9d9"
+                                opacity={0.5}
+                                size={20}
+                            />
+                        </a>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>GitHub</p>
+                    </TooltipContent>
+                </Tooltip>
+
+                <Tooltip>
+                    <TooltipTrigger>
+                        <a
+                            href="https://github.com/Jay-Karia/air-tab/docs"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <IconBookFilled
+                                className="footer-icon"
+                                color="#d9d9d9"
+                                opacity={0.5}
+                                size={20}
+                            />
+                        </a>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>Documentation</p>
+                    </TooltipContent>
+                </Tooltip>
+            </div>
         </Card>
     );
 }
