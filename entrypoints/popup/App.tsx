@@ -1,6 +1,7 @@
 import "./App.css";
 import blackAndWhiteLogo from "../../assets/logo-bnw.png";
 import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator"
 
 function App() {
     return (
@@ -8,9 +9,9 @@ function App() {
             <div className="header">
                 <div className="logo-container">
                     <img src={blackAndWhiteLogo} alt="Logo" className="logo" />
-                    <h2 className="scroll-m-20 text-center text-xl font-extrabold tracking-tight text-balance">
+                    <h4 className="scroll-m-20 text-xl font-semibold tracking-tight">
                         airtab
-                    </h2>
+                    </h4>
                 </div>
                 <div className="version-container">
                     <span id="version-number" className="version">
@@ -18,7 +19,8 @@ function App() {
                     </span>
                 </div>
             </div>
-            <hr className="divider" />
+            {/* <hr className="divider" /> */}
+            <Separator />
             <div id="container"></div>
         </div>
     );
