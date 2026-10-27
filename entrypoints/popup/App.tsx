@@ -9,7 +9,6 @@ import {
     TooltipContent,
     TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Button } from "@/components/ui/button";
 
 function App() {
     return (
@@ -28,15 +27,18 @@ function App() {
                             </h4>
                         </div>
                         <div className="version-container">
-                            <span id="version-number" className="version">
+                            <p
+                                className="leading-7 not-first:mt-6 version"
+                                id="version-number"
+                            >
                                 v0.1.0
-                            </span>
+                            </p>
                         </div>
                     </div>
                 </div>
             </CardContent>
-            <CardFooter className="flex-col gap-2 footer">
-                <div className="container">
+            <CardFooter className="flex-col gap-2 footer overflow-hidden">
+                <div className="container p-0 m-0">
                     <NoDeviceConnected />
                 </div>
             </CardFooter>
