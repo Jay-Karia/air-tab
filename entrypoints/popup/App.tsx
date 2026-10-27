@@ -9,10 +9,11 @@ import {
     TooltipContent,
     TooltipTrigger,
 } from "@/components/ui/tooltip";
+import ConnectDevice from "@/components/connect-device";
 
 function App() {
     return (
-        <Card className="w-full max-w-sm h-full card">
+        <Card className="w-full h-full card">
             <CardContent>
                 <div>
                     <div className="header">
@@ -39,7 +40,8 @@ function App() {
             </CardContent>
             <CardFooter className="flex-col gap-2 footer overflow-hidden">
                 <div className="container p-0 m-0">
-                    <NoDeviceConnected />
+                    {/* <NoDeviceConnected /> */}
+                    <ConnectDevice />
                 </div>
             </CardFooter>
             <div className="bottom-container">
