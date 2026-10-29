@@ -40,8 +40,8 @@ function App() {
             </CardContent>
             <CardFooter className="flex-col gap-2 footer overflow-hidden">
                 <div className="container p-0 m-0">
-                    <NoDeviceConnected />
-                    {/* <ConnectDevice /> */}
+                    {/* <NoDeviceConnected /> */}
+                    <ConnectDevice />
                 </div>
             </CardFooter>
             <div className="bottom-container">
