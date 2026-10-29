@@ -4,6 +4,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import NoDeviceConnected from "@/components/no-device";
 import { IconBrandGithubFilled } from "@tabler/icons-react";
 import { IconBookFilled } from "@tabler/icons-react";
+import { IconCopyFilled, IconEyeFilled, IconEyeOff } from "@tabler/icons-react";
 import {
     Tooltip,
     TooltipContent,
