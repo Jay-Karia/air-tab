@@ -1,3 +1,4 @@
+import {IconArrowLeft} from "@tabler/icons-react";
 import { Button } from "./ui/button";
 import QRCode from "react-qr-code";
 
@@ -23,7 +24,7 @@ const ConnectDevice = () => {
             </div>
             <div className="flex flex-row gap-4 my-2 mt-6">
                 <Button className="w-full" variant={"secondary"}>
-                    Go Back
+                   <IconArrowLeft /> Back
                 </Button>
                 <Button className="w-full">
                     Copy Link
