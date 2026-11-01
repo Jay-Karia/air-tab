@@ -1,7 +1,7 @@
 import { IconArrowLeft } from "@tabler/icons-react";
 import { Button } from "./ui/button";
 import QRCode from "react-qr-code";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useAtom, useSetAtom } from "jotai";
 import { magicLinkAtom, pageAtom } from "@/atoms";
 import { generateMagicLink } from "@/lib/magic";
@@ -9,20 +9,19 @@ import { generateMagicLink } from "@/lib/magic";
 const ConnectDevice = () => {
     const setCurrentPage = useSetAtom(pageAtom);
     const [magicLink, setMagicLink] = useAtom(magicLinkAtom);
+    const generating = useRef(false);
 
     useEffect(() => {
-        const setMagicLinkToStorage = async () => {
-            try {
-                if (!magicLink) {
-                    const newMagicLink = await generateMagicLink();
-                    setMagicLink(newMagicLink);
-                }
-            } catch (error) {
-                console.error(error);
-            }
-        };
+        if (magicLink || generating.current)
+            return;
 
-        setMagicLinkToStorage();
+        generating.current = true;
+        generateMagicLink()
+            .then(setMagicLink)
+            .catch((error) => {
+                generating.current = false;
+                console.error(error);
+            });
     }, [magicLink, setMagicLink]);
 
     return (
