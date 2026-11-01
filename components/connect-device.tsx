@@ -1,8 +1,12 @@
-import {IconArrowLeft} from "@tabler/icons-react";
+import { IconArrowLeft } from "@tabler/icons-react";
 import { Button } from "./ui/button";
 import QRCode from "react-qr-code";
+import { useSetAtom } from "jotai";
+import { pageAtom } from "@/atoms";
 
 const ConnectDevice = () => {
+    const setCurrentPage = useSetAtom(pageAtom);
+
     return (
         <div className="flex flex-col items-center justify-center gap-2">
             <h4 className="scroll-m-20 text-[1.26rem] font-semibold tracking-tight">
@@ -23,12 +27,14 @@ const ConnectDevice = () => {
                 />
             </div>
             <div className="flex flex-row gap-4 my-2 mt-6">
-                <Button className="w-full" variant={"secondary"}>
-                   <IconArrowLeft /> Back
+                <Button
+                    className="w-full"
+                    variant={"secondary"}
+                    onClick={() => setCurrentPage("main")}
+                >
+                    <IconArrowLeft /> Back
                 </Button>
-                <Button className="w-full">
-                    Copy Link
-                </Button>
+                <Button className="w-full">Copy Link</Button>
             </div>
         </div>
     );

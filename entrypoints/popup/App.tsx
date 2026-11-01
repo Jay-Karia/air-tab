@@ -1,18 +1,21 @@
 import "./App.css";
 import blackAndWhiteLogo from "../../assets/logo-bnw.png";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import NoDeviceConnected from "@/components/no-device";
+import MainPage from "@/components/main-page";
 import { IconBrandGithubFilled } from "@tabler/icons-react";
 import { IconBookFilled } from "@tabler/icons-react";
-import { IconCopyFilled, IconEyeFilled, IconEyeOff } from "@tabler/icons-react";
 import {
     Tooltip,
     TooltipContent,
     TooltipTrigger,
 } from "@/components/ui/tooltip";
 import ConnectDevice from "@/components/connect-device";
+import { useAtomValue } from "jotai";
+import { pageAtom } from "@/atoms";
 
 function App() {
+    const currentPage = useAtomValue(pageAtom);
+
     return (
         <Card className="w-full h-full card">
             <CardContent>
@@ -41,8 +44,8 @@ function App() {
             </CardContent>
             <CardFooter className="flex-col gap-2 footer overflow-hidden">
                 <div className="container p-0 m-0">
-                    {/* <NoDeviceConnected /> */}
-                    <ConnectDevice />
+                    {currentPage === "main" && <MainPage />}
+                    {currentPage === "connect-device" && <ConnectDevice />}
                 </div>
             </CardFooter>
             <div className="bottom-container">
