@@ -1,4 +1,6 @@
 import { atomWithStorage } from 'jotai/utils'
-import type { page } from "@/types";
+import type { Page } from "@/types";
 
-export const pageAtom = atomWithStorage<page>("currentPage", "main");
+export const pageAtom = atomWithStorage<Page>("currentPage", "main");
+
+export const magicLinkAtom = atomWithStorage<string>("magicLink", "");

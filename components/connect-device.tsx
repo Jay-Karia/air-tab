@@ -1,11 +1,20 @@
 import { IconArrowLeft } from "@tabler/icons-react";
 import { Button } from "./ui/button";
 import QRCode from "react-qr-code";
-import { useSetAtom } from "jotai";
-import { pageAtom } from "@/atoms";
+import { useEffect } from "react";
+import { useAtom, useSetAtom } from "jotai";
+import { magicLinkAtom, pageAtom } from "@/atoms";
+import { generateMagicLink } from "@/lib/magic";
 
 const ConnectDevice = () => {
     const setCurrentPage = useSetAtom(pageAtom);
+    const [magicLink, setMagicLink] = useAtom(magicLinkAtom);
+
+    useEffect(() => {
+        setMagicLink(
+            (currentMagicLink) => currentMagicLink || generateMagicLink(),
+        );
+    }, [magicLink, setMagicLink]);
 
     return (
         <div className="flex flex-col items-center justify-center gap-2">
@@ -20,7 +29,7 @@ const ConnectDevice = () => {
                 style={{ background: "#ededed", padding: "5px" }}
             >
                 <QRCode
-                    value="http://localhost:3000"
+                    value={magicLink}
                     size={130}
                     fgColor="#2e2e2d"
                     bgColor="#ededed"
