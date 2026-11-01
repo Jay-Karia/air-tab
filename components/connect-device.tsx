@@ -11,9 +11,18 @@ const ConnectDevice = () => {
     const [magicLink, setMagicLink] = useAtom(magicLinkAtom);
 
     useEffect(() => {
-        setMagicLink(
-            (currentMagicLink) => currentMagicLink || generateMagicLink(),
-        );
+        const setMagicLinkToStorage = async () => {
+            try {
+                if (!magicLink) {
+                    const newMagicLink = await generateMagicLink();
+                    setMagicLink(newMagicLink);
+                }
+            } catch (error) {
+                console.error(error);
+            }
+        };
+
+        setMagicLinkToStorage();
     }, [magicLink, setMagicLink]);
 
     return (
