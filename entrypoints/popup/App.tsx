@@ -1,7 +1,7 @@
 import "./App.css";
 import blackAndWhiteLogo from "../../assets/logo-bnw.png";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import MainPage from "@/components/main-page";
+import NotConnected from "@/components/not-connected";
 import { IconBrandGithubFilled } from "@tabler/icons-react";
 import { IconBookFilled } from "@tabler/icons-react";
 import {
@@ -11,10 +11,14 @@ import {
 } from "@/components/ui/tooltip";
 import ConnectDevice from "@/components/connect-device";
 import { useAtomValue } from "jotai";
-import { pageAtom } from "@/atoms";
+import { pageAtom, pairingStateAtom } from "@/atoms";
 
 function App() {
     const currentPage = useAtomValue(pageAtom);
+    const pairingState = useAtomValue(pairingStateAtom);
+
+    // Ping the server to check if any device is connected
+   
 
     return (
         <Card className="w-full h-full card">
@@ -44,7 +48,8 @@ function App() {
             </CardContent>
             <CardFooter className="flex-col gap-2 footer overflow-hidden">
                 <div className="container p-0 m-0">
-                    {currentPage === "main" && <MainPage />}
+                    {currentPage === "main" &&
+                        pairingState === "not-connected" && <NotConnected />}
                     {currentPage === "connect-device" && <ConnectDevice />}
                 </div>
             </CardFooter>

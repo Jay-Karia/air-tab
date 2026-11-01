@@ -11,7 +11,7 @@ import { IconPlugConnectedX } from "@tabler/icons-react";
 import { useSetAtom } from "jotai";
 import { pageAtom } from "@/atoms";
 
-const MainPage = () => {
+const NotConnected = () => {
     const setCurrentPage = useSetAtom(pageAtom);
 
     return (
@@ -40,4 +40,4 @@ const MainPage = () => {
     );
 };
 
-export default MainPage;
+export default NotConnected;
