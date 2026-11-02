@@ -72,6 +72,45 @@ h1 {
     color: var(--muted-foreground);
 }
 
+.ping-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: auto;
+    font-size: 0.7rem;
+    color: var(--muted-foreground);
+    letter-spacing: 0.02em;
+}
+
+.ping-signal {
+    width: 0.45rem;
+    height: 0.45rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    opacity: 0.55;
+}
+
+.ping-status.is-pinging {
+    color: #f3e48e;
+}
+
+.ping-status.is-pinging .ping-signal {
+    position: relative;
+    border-color: currentColor;
+    opacity: 1;
+    animation: ping-signal 1.8s ease-out infinite;
+}
+
+@keyframes ping-signal {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 currentColor;
+    }
+    55% {
+        box-shadow: 0 0 0 0.28rem transparent;
+    }
+}
+
 .footer {
     height: 100%;
     margin-bottom: -1rem;
@@ -88,7 +127,7 @@ h1 {
     padding: .8rem;
     display: flex;
     align-items: center;
-    justify-content: end;
+    justify-content: space-between;
     gap: 15px;
 }
 

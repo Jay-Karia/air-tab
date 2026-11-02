@@ -45,6 +45,7 @@ function App() {
                                 airtab
                             </h4>
                         </div>
+
                         <div className="version-container">
                             <p
                                 className="leading-7 not-first:mt-6 version"
@@ -64,45 +65,59 @@ function App() {
                 </div>
             </CardFooter>
             <div className="bottom-container">
-                <Tooltip>
-                    <TooltipTrigger>
-                        <a
-                            href="https://github.com/Jay-Karia/air-tab"
-                            target="_blank"
-                            rel="noopener noreferrer"
+                <div className="flex items-center ml-2">
+                    {isStartedSearching && (
+                        <div
+                            className="ping-status is-pinging"
+                            role="status"
+                            aria-live="polite"
+                            title="Checking for a connected device"
                         >
-                            <IconBrandGithubFilled
-                                className="footer-icon"
-                                color="#d9d9d9"
-                                opacity={0.5}
-                                size={20}
-                            />
-                        </a>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                        <p>GitHub</p>
-                    </TooltipContent>
-                </Tooltip>
+                            <span className="ping-signal" aria-hidden="true" />
+                        </div>
+                    )}
+                </div>
+                <div className="space-x-3 flex items-center">
+                    <Tooltip>
+                        <TooltipTrigger>
+                            <a
+                                href="https://github.com/Jay-Karia/air-tab"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <IconBrandGithubFilled
+                                    className="footer-icon"
+                                    color="#d9d9d9"
+                                    opacity={0.5}
+                                    size={20}
+                                />
+                            </a>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            <p>GitHub</p>
+                        </TooltipContent>
+                    </Tooltip>
 
-                <Tooltip>
-                    <TooltipTrigger>
-                        <a
-                            href="https://github.com/Jay-Karia/air-tab/docs"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <IconBookFilled
-                                className="footer-icon"
-                                color="#d9d9d9"
-                                opacity={0.5}
-                                size={20}
-                            />
-                        </a>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                        <p>Documentation</p>
-                    </TooltipContent>
-                </Tooltip>
+                    <Tooltip>
+                        <TooltipTrigger>
+                            <a
+                                href="https://github.com/Jay-Karia/air-tab/docs"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <IconBookFilled
+                                    className="footer-icon"
+                                    color="#d9d9d9"
+                                    opacity={0.5}
+                                    size={20}
+                                />
+                            </a>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            <p>Documentation</p>
+                        </TooltipContent>
+                    </Tooltip>
+                </div>
             </div>
         </Card>
     );
