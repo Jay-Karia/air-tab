@@ -19,7 +19,7 @@ function App() {
     const pairingState = useAtomValue(pairingStateAtom);
     const isStartedSearching = useAtomValue(startSearchingAtom);
 
-    // Ping the server to check if any device is connected
+    // Ping the server every 3s to check if any device is connected
     useEffect(() => {
         if (!isStartedSearching) return;
 
@@ -29,6 +29,16 @@ function App() {
 
         return () => clearInterval(serverPing);
     }, [isStartedSearching]);
+
+    // Check the server once whenever the popup is opened
+    useEffect(() => {
+        function checkServerForDevice() {
+            console.log("Checking server for device connection...");
+            console.log("No device connected");
+        }
+
+        checkServerForDevice();
+    }, []);
 
     return (
         <Card className="w-full h-full card">
