@@ -10,7 +10,8 @@ import {
     TooltipTrigger,
 } from "@/components/ui/tooltip";
 import ConnectDevice from "@/components/connect-device";
-import { useAtomValue } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
+import { useEffect } from "react";
 import { pageAtom, pairingStateAtom } from "@/atoms";
 
 function App() {
@@ -18,7 +19,13 @@ function App() {
     const pairingState = useAtomValue(pairingStateAtom);
 
     // Ping the server to check if any device is connected
-   
+    useEffect(() => {
+        const serverPing = setInterval(() => {
+            console.log("Pinging server to check device connection...");
+        }, 3000);
+
+        return () => clearInterval(serverPing);
+    }, []);
 
     return (
         <Card className="w-full h-full card">

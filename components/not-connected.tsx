@@ -14,6 +14,10 @@ import { pageAtom } from "@/atoms";
 const NotConnected = () => {
     const setCurrentPage = useSetAtom(pageAtom);
 
+    function handleConnectButtonClick() {
+        setCurrentPage("connect-device");
+    }
+
     return (
         <Empty className="border-none mt-2 ">
             <EmptyHeader>
@@ -32,9 +36,7 @@ const NotConnected = () => {
                 </EmptyDescription>
             </EmptyHeader>
             <EmptyContent className="flex-row justify-center gap-2">
-                <Button onClick={() => setCurrentPage("connect-device")}>
-                    Connect
-                </Button>
+                <Button onClick={handleConnectButtonClick}>Connect</Button>
             </EmptyContent>
         </Empty>
     );
