@@ -16,7 +16,7 @@ export async function generateMagicLink(): Promise<string> {
     const raw = await window.crypto.subtle.exportKey("raw", key);
     const base64Key = btoa(String.fromCharCode(...new Uint8Array(raw)));
 
-    const magicLink = `${SITE_BASE_URL}/?instanceId=${instanceId}&key=${base64Key}`;
+    const magicLink = `${SITE_BASE_URL}/magic/?instanceId=${instanceId}&key=${base64Key}`;
 
     return magicLink;
 }
