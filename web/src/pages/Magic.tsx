@@ -40,6 +40,7 @@ function Magic() {
     const browser = searchParams.get("browser");
 
     const [loading, setLoading] = useState(true);
+    const [isError, setIsError] = useState(false);
 
     function getBrowserIcon(browser: string | null): BrowserDetailsInterface {
         if (!browser)
@@ -111,6 +112,32 @@ function Magic() {
             setLoading(false);
         }
     });
+
+    if (isError) {
+        return (
+            <div className="flex flex-col items-center min-h-screen">
+                <div className="mt-14">
+                    <Card className="w-96 text-center">
+                        <CardHeader>
+                            <div className="mx-auto mb-2 w-12 h-12 flex items-center justify-center rounded-full">
+                                <AiOutlineExclamationCircle className="w-8 h-8 text-red-500" />
+                            </div>
+                            <CardTitle className="text-lg">
+                                An unexpected error occurred
+                            </CardTitle>
+                            <CardDescription>
+                                Please check the logs for more information and
+                                try again.
+                            </CardDescription>
+                            <Button className="mt-4" variant={"secondary"}>
+                                Refresh
+                            </Button>
+                        </CardHeader>
+                    </Card>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="flex flex-col items-center min-h-screen">
