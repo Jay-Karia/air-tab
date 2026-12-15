@@ -1,12 +1,16 @@
-import './index.css'
-import { Button } from './components/ui/button'
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Magic from "./pages/Magic";
 
 function App() {
-  return (
-    <>
-      <Button variant="default" >Button</Button>
-    </>
-  )
+    return (
+        <>
+            <BrowserRouter>
+                <Routes>
+                    <Route path="/magic" element={<Magic />} />
+                </Routes>
+            </BrowserRouter>
+        </>
+    );
 }
 
-export default App
+export default App;
