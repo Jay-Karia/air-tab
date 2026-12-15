@@ -135,7 +135,7 @@ function Magic() {
                         </div>
                     ) : (
                         <>
-                            <div className="flex flex-col items-center mt-14 w-full">
+                            <div className="flex flex-col items-center mt-14 sm:w-full w-[90%]">
                                 <Card className="relative mx-auto w-full max-w-sm pt-0">
                                     <div className="absolute inset-0 z-30 aspect-video bg-black/35" />
                                     <Scanner
