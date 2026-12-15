@@ -11,6 +11,7 @@ import {
     CardTitle,
     CardContent,
 } from "../components/ui/card.tsx";
+import Scanner from "../../../components/Scanner.tsx";
 
 import { FcGoogle } from "react-icons/fc";
 import { FaFirefoxBrowser } from "react-icons/fa";
@@ -108,16 +109,46 @@ function Magic() {
                     </Card>
                 </div>
             ) : (
-                <div className="flex flex-col items-center mt-10 w-full">
+                <div className="flex flex-col items-center mt-14 w-full">
                     <Card className="relative mx-auto w-full max-w-sm pt-0">
                         <div className="absolute inset-0 z-30 aspect-video bg-black/35" />
-                        <img
-                            src="/avatars/06.png"
-                            alt="Event cover"
+                        <Scanner
+                            color1="#5227FF"
+                            color2="#FF9FFC"
+                            color3="#FFFFFF"
+                            speed={0.5}
+                            sweepSpeed={0.25}
+                            sweepWidth={1.6}
+                            trail={0.5}
+                            ripple={0.22}
+                            bandDensity={11}
+                            glow={0.6}
+                            scanDirection="vertical"
+                            colorSpread={0.7}
+                            scanline
+                            scanlineIntensity={0.5}
+                            mouseInteraction
+                            clickEffect="ping"
+                            reverse={false}
+                            scale={1.5}
+                            frequency={2}
+                            lineWidth={1.2}
+                            brightness={1}
+                            vignette={0.3}
+                            grain
+                            grainIntensity={0.04}
+                            opacity={1}
+                            mouseMode="repel"
+                            mouseRadius={0.5}
+                            mouseStrength={0.7}
+                            intro
+                            lightMode={false}
                             className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale dark:brightness-40"
                         />
                         <CardHeader>
-                            <CardTitle className="text-lg">Connect Device</CardTitle>
+                            <CardTitle className="text-lg">
+                                Connect Device
+                            </CardTitle>
                             <CardDescription>
                                 <div className="flex flex-col gap-4 mt-4">
                                     <span className="flex items-center gap-2 text-md text-gray-400">
