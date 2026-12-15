@@ -10,10 +10,10 @@ const ConnectDevice = () => {
     const setCurrentPage = useSetAtom(pageAtom);
     const [magicLink, setMagicLink] = useAtom(magicLinkAtom);
     const generating = useRef(false);
+    const [copyLinkBtnText, setCopyLinkBtnText] = useState("Copy Link");
 
     useEffect(() => {
-        if (magicLink || generating.current)
-            return;
+        if (magicLink || generating.current) return;
 
         generating.current = true;
         generateMagicLink()
@@ -23,6 +23,18 @@ const ConnectDevice = () => {
                 console.error(error);
             });
     }, [magicLink, setMagicLink]);
+
+    function handleCopyLink() {
+        if (magicLink) {
+            navigator.clipboard.writeText(magicLink).then(() => {
+                setCopyLinkBtnText("Copied!");
+
+                setTimeout(() => {
+                    setCopyLinkBtnText("Copy Link");
+                }, 2000);
+            });
+        }
+    }
 
     return (
         <div className="flex flex-col items-center justify-center gap-2">
@@ -51,7 +63,9 @@ const ConnectDevice = () => {
                 >
                     <IconArrowLeft /> Back
                 </Button>
-                <Button className="w-full">Copy Link</Button>
+                <Button className="w-full" onClick={handleCopyLink}>
+                    {copyLinkBtnText}
+                </Button>
             </div>
         </div>
     );
