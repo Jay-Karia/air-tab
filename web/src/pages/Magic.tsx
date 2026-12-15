@@ -239,24 +239,27 @@ function Magic() {
                 setIsError(true);
             });
 
+        let subscription: PushSubscription;
+
         try {
             // Register the service worker
             navigator.serviceWorker.register("/sw.js");
             const registration = await navigator.serviceWorker.ready;
 
             // Creating push subscription
-            const subscription = await registration.pushManager.subscribe({
+            subscription = await registration.pushManager.subscribe({
                 userVisibleOnly: true,
                 applicationServerKey: PUBLIC_VAPID_KEY,
             });
-            console.log(subscription);
         } catch (error) {
             console.error(
                 "Service Worker registration or push subscription failed:",
                 error,
             );
-            // setIsError(true);
+            setIsError(true);
         }
+
+        // Send the subscription to the server
 
         setIsConnecting(false);
     }
