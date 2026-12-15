@@ -1,15 +1,92 @@
 import { useSearchParams } from "react-router-dom";
 import logo from "../logo.png";
-import { useState } from "react";
+import React, { useState } from "react";
 import { Skeleton } from "../components/ui/skeleton.tsx";
-import { Card, CardContent } from "../../../components/ui/card.tsx";
+import { Button } from "../components/ui/button.tsx";
+import {
+    Card,
+    CardDescription,
+    CardFooter,
+    CardHeader,
+    CardTitle,
+    CardContent,
+} from "../components/ui/card.tsx";
+
+import { FcGoogle } from "react-icons/fc";
+import { FaFirefoxBrowser } from "react-icons/fa";
+import { FaEdge } from "react-icons/fa";
+import { FaOpera } from "react-icons/fa";
+import { FaSafari } from "react-icons/fa";
+
+import { FcLinux } from "react-icons/fc";
+import { FaWindows } from "react-icons/fa";
+import { SiMacos } from "react-icons/si";
+
+interface BrowserDetailsInterface {
+    icon: React.ReactNode;
+    name: string;
+}
 
 function Magic() {
     const [searchParams] = useSearchParams();
     const instanceId = searchParams.get("instanceId");
     const key = searchParams.get("key");
+    const platform = searchParams.get("platform");
+    const browser = searchParams.get("browser");
 
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(false);
+
+    function getBrowserIcon(browser: string | null): BrowserDetailsInterface {
+        if (!browser)
+            return {
+                icon: <></>,
+                name: "Unknown Browser",
+            };
+
+        if (browser.includes("Chrome")) {
+            return {
+                icon: <FcGoogle className="w-5 h-5" />,
+                name: "Google Chrome",
+            };
+        } else if (browser.includes("Firefox")) {
+            return {
+                icon: <FaFirefoxBrowser className="w-5 h-5" />,
+                name: "Mozilla Firefox",
+            };
+        } else if (browser.includes("Edge")) {
+            return {
+                icon: <FaEdge className="w-5 h-5" />,
+                name: "Microsoft Edge",
+            };
+        } else if (browser.includes("Opera")) {
+            return {
+                icon: <FaOpera className="w-5 h-5" />,
+                name: "Opera",
+            };
+        } else if (browser.includes("Safari")) {
+            return {
+                icon: <FaSafari className="w-5 h-5" />,
+                name: "Apple Safari",
+            };
+        } else {
+            return {
+                icon: <></>,
+                name: "Unknown Browser",
+            };
+        }
+    }
+
+    function getPlatformIcon(platform: string | null): React.ReactNode {
+        if (!platform) return <>Unknown Platform</>;
+
+        if (platform.includes("Linux")) {
+            return <FcLinux className="w-5 h-5" />;
+        } else if (platform.includes("Windows")) {
+            return <FaWindows className="w-5 h-5" />;
+        } else if (platform.includes("Mac")) {
+            return <SiMacos className="w-5 h-5" />;
+        }
+    }
 
     return (
         <div className="flex flex-col items-center min-h-screen">
@@ -31,7 +108,37 @@ function Magic() {
                     </Card>
                 </div>
             ) : (
-                <></>
+                <div className="flex flex-col items-center mt-10 w-full">
+                    <Card className="relative mx-auto w-full max-w-sm pt-0">
+                        <div className="absolute inset-0 z-30 aspect-video bg-black/35" />
+                        <img
+                            src="/avatars/06.png"
+                            alt="Event cover"
+                            className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale dark:brightness-40"
+                        />
+                        <CardHeader>
+                            <CardTitle className="text-lg">Connect Device</CardTitle>
+                            <CardDescription>
+                                <div className="flex flex-col gap-4 mt-4">
+                                    <span className="flex items-center gap-2 text-md text-gray-400">
+                                        {getBrowserIcon(browser).icon}{" "}
+                                        {getBrowserIcon(browser).name}
+                                    </span>
+                                    <span className="text-md text-gray-400 flex items-center gap-2">
+                                        {getPlatformIcon(platform)} {platform}
+                                    </span>
+
+                                    <span className="mt-4 text-xs text-muted-foreground ">
+                                        <b>Instance ID:</b> {instanceId}
+                                    </span>
+                                </div>
+                            </CardDescription>
+                        </CardHeader>
+                        <CardFooter>
+                            <Button className="w-full">Connect</Button>
+                        </CardFooter>
+                    </Card>
+                </div>
             )}
         </div>
     );
