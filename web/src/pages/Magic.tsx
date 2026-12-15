@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router-dom";
 import logo from "../logo.png";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Skeleton } from "../components/ui/skeleton.tsx";
 import { Button } from "../components/ui/button.tsx";
 import {
@@ -34,13 +34,12 @@ interface BrowserDetailsInterface {
 
 function Magic() {
     const [searchParams] = useSearchParams();
-    const instanceId = searchParams.get("instanceId");
-    const key = searchParams.get("key");
+    const [instanceId, setInstanceId] = useState<string | null>(null);
+    const [key, setKey] = useState<string | null>(null);
     const platform = searchParams.get("platform");
     const browser = searchParams.get("browser");
 
-    const [loading, setLoading] = useState(false);
-    const [isUnknownPlatform, setIsUnknownPlatform] = useState(false)
+    const [loading, setLoading] = useState(true);
 
     function getBrowserIcon(browser: string | null): BrowserDetailsInterface {
         if (!browser)
@@ -91,10 +90,27 @@ function Magic() {
             return <FaWindows className="w-5 h-5" />;
         } else if (platform.includes("Mac")) {
             return <SiMacos className="w-5 h-5" />;
-        } else  {
-          return <><GoDash className="w-5 h-5"/>Unknown Platform: </>
+        } else {
+            return (
+                <>
+                    <GoDash className="w-5 h-5" />
+                    Unknown Platform:{" "}
+                </>
+            );
         }
     }
+
+    useEffect(() => {
+        setLoading(true);
+        try {
+            setInstanceId(searchParams.get("instanceId"));
+            setKey(searchParams.get("key"));
+        } catch (error) {
+            console.error(error);
+        } finally {
+            setLoading(false);
+        }
+    });
 
     return (
         <div className="flex flex-col items-center min-h-screen">
@@ -109,9 +125,9 @@ function Magic() {
 
             {loading ? (
                 <div className="flex flex-col items-center mt-10 w-full">
-                    <Card className="w-1/3">
+                    <Card className="w-[25%]">
                         <CardContent>
-                            <Skeleton className="aspect-video w-full" />
+                            <Skeleton className="aspect-3.5/4 w-full" />
                         </CardContent>
                     </Card>
                 </div>
