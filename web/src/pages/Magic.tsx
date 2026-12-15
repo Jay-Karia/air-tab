@@ -129,7 +129,9 @@ function Magic() {
                                 Please check the logs for more information and
                                 try again.
                             </CardDescription>
-                            <Button className="mt-4" variant={"secondary"}>
+                            <Button className="mt-4" variant={"secondary"} onClick={()=> {
+                              window.location.reload()
+                            }}>
                                 Refresh
                             </Button>
                         </CardHeader>
