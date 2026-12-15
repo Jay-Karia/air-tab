@@ -1,8 +1,6 @@
 import { SITE_BASE_URL } from "@/globals";
 
 export async function generateMagicLink(): Promise<string> {
-    console.log("--Generating a new magic link--");
-
     const instanceId = crypto.randomUUID();
     const key = await window.crypto.subtle.generateKey(
         {

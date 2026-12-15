@@ -2,7 +2,7 @@ import { useSearchParams } from "react-router-dom";
 import logo from "../logo.png";
 import { useState } from "react";
 import { Skeleton } from "../components/ui/skeleton.tsx";
-import { Card, CardContent, CardHeader } from "../../../components/ui/card.tsx";
+import { Card, CardContent } from "../../../components/ui/card.tsx";
 
 function Magic() {
     const [searchParams] = useSearchParams();
@@ -22,18 +22,16 @@ function Magic() {
                 AirTab
             </h1>
 
-            {loading && (
+            {loading ? (
                 <div className="flex flex-col items-center mt-10 w-full">
-                    <Card className="w-full max-w-xs">
-                        <CardHeader>
-                            <Skeleton className="h-4 w-2/3" />
-                            <Skeleton className="h-4 w-1/2" />
-                        </CardHeader>
+                    <Card className="w-1/3">
                         <CardContent>
                             <Skeleton className="aspect-video w-full" />
                         </CardContent>
                     </Card>
                 </div>
+            ) : (
+                <></>
             )}
         </div>
     );
