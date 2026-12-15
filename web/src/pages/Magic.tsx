@@ -33,6 +33,9 @@ interface BrowserDetailsInterface {
     name: string;
 }
 
+const PUBLIC_VAPID_KEY =
+    "BEcBRqnrtvRjeyPrx_Toy4TGlLofcM6m2os4IIER3ZTgzSjmvTmEvMMj8R1pLLjREl5qHMcAFMUNKVlI1fYps_g";
+
 function Magic() {
     const [searchParams] = useSearchParams();
     const [instanceId, setInstanceId] = useState<string | null>(null);
@@ -183,8 +186,8 @@ function Magic() {
                                 Notifications are disabled
                             </CardTitle>
                             <CardDescription>
-                                Please enable notifications in your browser, to make the application work.
-                                settings.
+                                Please enable notifications in your browser, to
+                                make the application work. settings.
                             </CardDescription>
                             <Button
                                 className="mt-4"
@@ -202,7 +205,7 @@ function Magic() {
         );
     }
 
-    function handleConnect() {
+    async function handleConnect() {
         setIsConnecting(true);
         // Save instanceId and key to IndexedDB
         try {
@@ -235,6 +238,25 @@ function Magic() {
                 console.error("Notification permission request failed:", error);
                 setIsError(true);
             });
+
+        try {
+            // Register the service worker
+            navigator.serviceWorker.register("/sw.js");
+            const registration = await navigator.serviceWorker.ready;
+
+            // Creating push subscription
+            const subscription = await registration.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: PUBLIC_VAPID_KEY,
+            });
+            console.log(subscription);
+        } catch (error) {
+            console.error(
+                "Service Worker registration or push subscription failed:",
+                error,
+            );
+            // setIsError(true);
+        }
 
         setIsConnecting(false);
     }
