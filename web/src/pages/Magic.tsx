@@ -43,6 +43,7 @@ function Magic() {
     const [loading, setLoading] = useState(true);
     const [isError, setIsError] = useState(false);
     const [isConnecting, setIsConnecting] = useState(false);
+    const [isNotificationDenied, setIsNotificationDenied] = useState(false);
 
     function getBrowserIcon(browser: string | null): BrowserDetailsInterface {
         if (!browser)
@@ -169,6 +170,38 @@ function Magic() {
         );
     }
 
+    if (isNotificationDenied) {
+        return (
+            <div className="flex flex-col items-center min-h-screen">
+                <div className="mt-14">
+                    <Card className="w-96 text-center">
+                        <CardHeader>
+                            <div className="mx-auto mb-2 w-12 h-12 flex items-center justify-center rounded-full">
+                                <AiOutlineExclamationCircle className="w-8 h-8 text-yellow-500" />
+                            </div>
+                            <CardTitle className="text-lg">
+                                Notifications are disabled
+                            </CardTitle>
+                            <CardDescription>
+                                Please enable notifications in your browser, to make the application work.
+                                settings.
+                            </CardDescription>
+                            <Button
+                                className="mt-4"
+                                variant={"secondary"}
+                                onClick={() => {
+                                    window.location.reload();
+                                }}
+                            >
+                                Refresh
+                            </Button>
+                        </CardHeader>
+                    </Card>
+                </div>
+            </div>
+        );
+    }
+
     function handleConnect() {
         setIsConnecting(true);
         // Save instanceId and key to IndexedDB
@@ -188,6 +221,20 @@ function Magic() {
             console.error("Cannot save pairing data to IndexedDB:", error);
             setIsError(true);
         }
+
+        // Request for notification permission
+        Notification.requestPermission()
+            .then((permission) => {
+                if (permission === "denied") {
+                    setIsNotificationDenied(true);
+                } else if (permission === "default") {
+                    setIsNotificationDenied(true);
+                }
+            })
+            .catch((error) => {
+                console.error("Notification permission request failed:", error);
+                setIsError(true);
+            });
 
         setIsConnecting(false);
     }
