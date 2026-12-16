@@ -24,7 +24,11 @@ function App() {
         if (!isStartedSearching) return;
 
         const serverPing = setInterval(() => {
-            console.log("Pinging server to check device connection...");
+            async function pingServer() {
+
+            }
+
+            pingServer();
         }, 5000);
 
         return () => clearInterval(serverPing);
