@@ -6,13 +6,13 @@ import {
     EmptyMedia,
     EmptyTitle,
 } from "@/components/ui/empty";
-import { IconLinkPlus } from "@tabler/icons-react";
+import { IconLinkPlus, IconWorld } from "@tabler/icons-react";
 import { Badge } from "@/components/ui/badge";
 import { IconBrandChrome } from "@tabler/icons-react";
 import { IconBrandAndroid } from "@tabler/icons-react";
 import { Button } from "./ui/button";
 import { IconArrowNarrowRight } from "@tabler/icons-react";
-import { IconExclamationCircle } from '@tabler/icons-react';
+import { IconExclamationCircle } from "@tabler/icons-react";
 
 type Tab = chrome.tabs.Tab;
 
@@ -31,7 +31,7 @@ const Connected = () => {
 
     useEffect(() => {
         getCurrentTab().then((tab) => {
-            // if (tab) setCurrentTab(tab);
+            if (tab) setCurrentTab(tab);
         });
     });
 
@@ -51,26 +51,36 @@ const Connected = () => {
                         <Badge variant={"default"} className="">
                             <IconBrandChrome /> Chrome
                         </Badge>
-                        <Badge variant={"destructive"} className="bg-green-300">
+                        <Badge variant={"destructive"} className="bg-yellow-100">
                             <IconBrandAndroid /> Android
                         </Badge>
                     </div>
-                    <div className="mt-12 w-full min-h-28 border-black/70 p-2 flex flex-col">
+                    <div className="mt-8 w-full min-h-28 border-black/70 p-2 flex flex-col">
                         {currentTab ? (
-                            <>
-                                <div className="">Current Tab Details</div>
-                                <span className="text-sm text-gray-500">
-                                    Title: {currentTab.title}
+                            <div className="flex w-full flex-col gap-2">
+                                <span className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                                    Current tab
                                 </span>
-                                <div className="flex justify-end">
-                                    <Button size={"sm"} variant={"destructive"}>
-                                        Send Tab <IconArrowNarrowRight />
-                                    </Button>
-                                </div>
-                            </>
+                                <p className="truncate text-sm font-semibold text-gray-100">
+                                    {currentTab.title}
+                                </p>
+                                <p className="truncate text-xs text-gray-400">
+                                    {currentTab.url}
+                                </p>
+                                <Button
+                                    size="sm"
+                                    variant="destructive"
+                                    className="mt-1 w-full bg-green-300"
+                                >
+                                    Send Tab <IconArrowNarrowRight size={16} />
+                                </Button>
+                            </div>
                         ) : (
                             <div className="flex flex-col items-center justify-center gap-2">
-                                <IconExclamationCircle size={28} className="text-red-300"/>
+                                <IconExclamationCircle
+                                    size={28}
+                                    className="text-red-300"
+                                />
                                 <span className="text-sm ">
                                     Could not load active tab details.
                                 </span>
