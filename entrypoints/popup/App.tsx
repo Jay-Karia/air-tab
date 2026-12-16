@@ -19,11 +19,13 @@ import {
     startSearchingAtom,
 } from "@/atoms";
 import { checkServerForConnection } from "@/lib/util";
+import Connected from "@/components/connected";
 
 function App() {
     const currentPage = useAtomValue(pageAtom);
     const [pairingState, setPairingState] = useAtom(pairingStateAtom);
-    const [isStartedSearching, setIsStartedSearching] = useAtom(startSearchingAtom);
+    const [isStartedSearching, setIsStartedSearching] =
+        useAtom(startSearchingAtom);
     const magicLink = useAtomValue(magicLinkAtom);
 
     // Ping the server every 5s to check if any device is connected
@@ -74,6 +76,9 @@ function App() {
                 <div className="container p-0 m-0">
                     {currentPage === "main" &&
                         pairingState === "not-connected" && <NotConnected />}
+                    {currentPage === "main" && pairingState === "connected" && (
+                        <Connected />
+                    )}
                     {currentPage === "connect-device" && <ConnectDevice />}
                 </div>
             </CardFooter>

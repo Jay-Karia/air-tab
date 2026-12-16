@@ -2,8 +2,8 @@ import { IconArrowLeft } from "@tabler/icons-react";
 import { Button } from "./ui/button";
 import QRCode from "react-qr-code";
 import { useEffect, useRef } from "react";
-import { useAtom, useSetAtom } from "jotai";
-import { magicLinkAtom, pageAtom } from "@/atoms";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
+import { magicLinkAtom, pageAtom, pairingStateAtom, startSearchingAtom } from "@/atoms";
 import { generateMagicLink } from "@/lib/magic";
 
 const ConnectDevice = () => {
@@ -11,8 +11,11 @@ const ConnectDevice = () => {
     const [magicLink, setMagicLink] = useAtom(magicLinkAtom);
     const generating = useRef(false);
     const [copyLinkBtnText, setCopyLinkBtnText] = useState("Copy Link");
+    const pairingState = useAtomValue(pairingStateAtom);
+    const setStartSearching = useSetAtom(startSearchingAtom)
 
     useEffect(() => {
+        setStartSearching(true)
         if (magicLink || generating.current) return;
 
         generating.current = true;
@@ -36,6 +39,10 @@ const ConnectDevice = () => {
                 }, 2000);
             });
         }
+    }
+
+    if (pairingState === "connected") {
+        setCurrentPage("main")
     }
 
     return (

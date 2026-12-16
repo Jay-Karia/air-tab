@@ -10,8 +10,9 @@ export default defineConfig({
     },
     manifest: {
         name: "AirTab",
+        host_permissions: ["http://localhost:8000/*"],
     },
     vite: () => ({
         plugins: [tailwindcss()],
-    })
+    }),
 });

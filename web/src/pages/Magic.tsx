@@ -47,6 +47,7 @@ function Magic() {
     const [isError, setIsError] = useState(false);
     const [isConnecting, setIsConnecting] = useState(false);
     const [isNotificationDenied, setIsNotificationDenied] = useState(false);
+    const [isConnected, setIsConnected] = useState(false);
 
     function getBrowserIcon(browser: string | null): BrowserDetailsInterface {
         if (!browser)
@@ -298,6 +299,7 @@ function Magic() {
             });
 
         setIsConnecting(false);
+        setIsConnected(true);
     }
 
     return (
@@ -311,83 +313,98 @@ function Magic() {
                 AirTab
             </h1>
 
-            {loading ? (
-                <div className="flex flex-col items-center mt-10 w-full">
-                    <Card className="w-[25%]">
-                        <CardContent>
-                            <Skeleton className="aspect-3.5/4 w-full" />
-                        </CardContent>
-                    </Card>
-                </div>
+            {isConnected ? (
+                <>Connected</>
             ) : (
                 <>
-                    <div className="flex flex-col items-center mt-14 sm:w-full w-[90%]">
-                        <Card className="relative mx-auto w-full max-w-sm pt-0">
-                            <div className="absolute inset-0 z-30 aspect-video bg-black/35" />
-                            <Scanner
-                                color1="#5227FF"
-                                color2="#FF9FFC"
-                                color3="#FFFFFF"
-                                speed={0.5}
-                                sweepSpeed={0.25}
-                                sweepWidth={1.6}
-                                trail={0.5}
-                                ripple={0.22}
-                                bandDensity={11}
-                                glow={0.6}
-                                scanDirection="vertical"
-                                colorSpread={0.7}
-                                scanline
-                                scanlineIntensity={0.5}
-                                mouseInteraction
-                                clickEffect="ping"
-                                reverse={false}
-                                scale={1.5}
-                                frequency={2}
-                                lineWidth={1.2}
-                                brightness={1}
-                                vignette={0.3}
-                                grain
-                                grainIntensity={0.04}
-                                opacity={1}
-                                mouseMode="repel"
-                                mouseRadius={0.5}
-                                mouseStrength={0.7}
-                                intro
-                                lightMode={false}
-                                className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale dark:brightness-40"
-                            />
-                            <CardHeader>
-                                <CardTitle className="text-lg">
-                                    Connect Device
-                                </CardTitle>
-                                <CardDescription>
-                                    <div className="flex flex-col gap-4 mt-4">
-                                        <span className="flex items-center gap-2 text-md text-gray-400">
-                                            {getBrowserIcon(browser).icon}{" "}
-                                            {getBrowserIcon(browser).name}
-                                        </span>
-                                        <span className="text-md text-gray-400 flex items-center gap-2">
-                                            {getPlatformIcon(platform)}{" "}
-                                            {platform}
-                                        </span>
+                    {loading ? (
+                        <div className="flex flex-col items-center mt-10 w-full">
+                            <Card className="w-[25%]">
+                                <CardContent>
+                                    <Skeleton className="aspect-3.5/4 w-full" />
+                                </CardContent>
+                            </Card>
+                        </div>
+                    ) : (
+                        <>
+                            <div className="flex flex-col items-center mt-14 sm:w-full w-[90%]">
+                                <Card className="relative mx-auto w-full max-w-sm pt-0">
+                                    <div className="absolute inset-0 z-30 aspect-video bg-black/35" />
+                                    <Scanner
+                                        color1="#5227FF"
+                                        color2="#FF9FFC"
+                                        color3="#FFFFFF"
+                                        speed={0.5}
+                                        sweepSpeed={0.25}
+                                        sweepWidth={1.6}
+                                        trail={0.5}
+                                        ripple={0.22}
+                                        bandDensity={11}
+                                        glow={0.6}
+                                        scanDirection="vertical"
+                                        colorSpread={0.7}
+                                        scanline
+                                        scanlineIntensity={0.5}
+                                        mouseInteraction
+                                        clickEffect="ping"
+                                        reverse={false}
+                                        scale={1.5}
+                                        frequency={2}
+                                        lineWidth={1.2}
+                                        brightness={1}
+                                        vignette={0.3}
+                                        grain
+                                        grainIntensity={0.04}
+                                        opacity={1}
+                                        mouseMode="repel"
+                                        mouseRadius={0.5}
+                                        mouseStrength={0.7}
+                                        intro
+                                        lightMode={false}
+                                        className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale dark:brightness-40"
+                                    />
+                                    <CardHeader>
+                                        <CardTitle className="text-lg">
+                                            Connect Device
+                                        </CardTitle>
+                                        <CardDescription>
+                                            <div className="flex flex-col gap-4 mt-4">
+                                                <span className="flex items-center gap-2 text-md text-gray-400">
+                                                    {
+                                                        getBrowserIcon(browser)
+                                                            .icon
+                                                    }{" "}
+                                                    {
+                                                        getBrowserIcon(browser)
+                                                            .name
+                                                    }
+                                                </span>
+                                                <span className="text-md text-gray-400 flex items-center gap-2">
+                                                    {getPlatformIcon(platform)}{" "}
+                                                    {platform}
+                                                </span>
 
-                                        <span className="mt-4 text-xs text-muted-foreground ">
-                                            <b>Instance ID:</b> {instanceId}
-                                        </span>
-                                    </div>
-                                </CardDescription>
-                            </CardHeader>
-                            <CardFooter>
-                                <Button
-                                    className="w-full"
-                                    onClick={handleConnect}
-                                >
-                                    {isConnecting ? "Connecting..." : "Connect"}
-                                </Button>
-                            </CardFooter>
-                        </Card>
-                    </div>
+                                                <span className="mt-4 text-xs text-muted-foreground ">
+                                                    <b>Instance ID:</b>{" "}
+                                                    {instanceId}
+                                                </span>
+                                            </div>
+                                        </CardDescription>
+                                    </CardHeader>
+                                    <CardFooter>
+                                        <Button
+                                            className="w-full"
+                                            onClick={handleConnect}
+                                        >
+                                            {isConnecting
+                                                ? "Connecting..."
+                                                : "Connect"}
+                                        </Button>
+                                    </CardFooter>
+                                </Card>
+                            </div>
+                        </>
+                    )}
                 </>
             )}
         </div>
