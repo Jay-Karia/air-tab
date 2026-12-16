@@ -43,6 +43,7 @@ const ConnectDevice = () => {
 
     if (pairingState === "connected") {
         setCurrentPage("main")
+        setStartSearching(false)
     }
 
     return (

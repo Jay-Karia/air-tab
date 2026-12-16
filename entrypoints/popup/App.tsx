@@ -30,6 +30,7 @@ function App() {
 
     // Ping the server every 5s to check if any device is connected
     useEffect(() => {
+        if (pairingState === "connected") setIsStartedSearching(false);
         if (!isStartedSearching) return;
 
         const serverPing = setInterval(async () => {

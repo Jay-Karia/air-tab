@@ -9,12 +9,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { IconPlugConnectedX } from "@tabler/icons-react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
-import { magicLinkAtom, pageAtom, startSearchingAtom } from "@/atoms";
+import { magicLinkAtom, pageAtom, pairingStateAtom, startSearchingAtom } from "@/atoms";
 
 const NotConnected = () => {
     const setCurrentPage = useSetAtom(pageAtom);
     const [, setStaredSearching] = useAtom(startSearchingAtom);
     const magicLink = useAtomValue(magicLinkAtom);
+    const pairingState = useAtomValue(pairingStateAtom)
 
     function handleConnectButtonClick() {
         setCurrentPage("connect-device");
@@ -22,7 +23,7 @@ const NotConnected = () => {
     }
 
     useEffect(() => {
-        if (magicLink && magicLink.length > 0) setStaredSearching(true);
+        if (magicLink && magicLink.length > 0 && pairingState !== "connected") setStaredSearching(true);
     });
 
     return (
