@@ -11,6 +11,7 @@ export default defineConfig({
     manifest: {
         name: "AirTab",
         host_permissions: ["http://localhost:8000/*"],
+        permissions: ["activeTab"],
     },
     vite: () => ({
         plugins: [tailwindcss()],
