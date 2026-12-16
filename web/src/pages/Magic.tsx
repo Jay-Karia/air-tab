@@ -276,7 +276,6 @@ function Magic() {
             },
             body: JSON.stringify({
                 instanceId,
-                key,
                 subscription,
             }),
         })
