@@ -1,8 +1,12 @@
 import express, { type Express, type Request, type Response } from "express";
 import cors, { type CorsOptions } from "cors";
+import { redis } from "./db.js";
+import dotenv from "dotenv"
 
 const app: Express = express();
 const PORT = process.env.PORT || 8000;
+
+dotenv.config();
 
 // CORS
 const corsOptions: CorsOptions = {
@@ -18,7 +22,7 @@ app.get("/", (req: Request, res: Response) => {
     res.send("AirTab Server is running");
 });
 
-app.post("/api/register", (req: Request, res: Response) => {
+app.post("/api/register", async (req: Request, res: Response) => {
     res.json({ success: true, message: "Registration successful" });
 });
 
