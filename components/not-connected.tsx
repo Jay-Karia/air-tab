@@ -13,7 +13,7 @@ import { pageAtom, startSearchingAtom } from "@/atoms";
 
 const NotConnected = () => {
     const setCurrentPage = useSetAtom(pageAtom);
-    const [isSearching, setStaredSearching] = useAtom(startSearchingAtom);
+    const [, setStaredSearching] = useAtom(startSearchingAtom);
 
     function handleConnectButtonClick() {
         setCurrentPage("connect-device");

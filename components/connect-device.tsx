@@ -17,7 +17,9 @@ const ConnectDevice = () => {
 
         generating.current = true;
         generateMagicLink()
-            .then(setMagicLink)
+            .then((magicLink) => {
+                setMagicLink(magicLink);
+            })
             .catch((error) => {
                 generating.current = false;
                 console.error(error);

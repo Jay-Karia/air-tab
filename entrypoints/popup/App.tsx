@@ -10,39 +10,38 @@ import {
     TooltipTrigger,
 } from "@/components/ui/tooltip";
 import ConnectDevice from "@/components/connect-device";
-import { useAtomValue } from "jotai";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useEffect } from "react";
-import { pageAtom, pairingStateAtom, startSearchingAtom } from "@/atoms";
+import {
+    magicLinkAtom,
+    pageAtom,
+    pairingStateAtom,
+    startSearchingAtom,
+} from "@/atoms";
+import { checkServerForConnection } from "@/lib/util";
 
 function App() {
     const currentPage = useAtomValue(pageAtom);
-    const pairingState = useAtomValue(pairingStateAtom);
-    const isStartedSearching = useAtomValue(startSearchingAtom);
+    const [pairingState, setPairingState] = useAtom(pairingStateAtom);
+    const [isStartedSearching, setIsStartedSearching] = useAtom(startSearchingAtom);
+    const magicLink = useAtomValue(magicLinkAtom);
 
     // Ping the server every 5s to check if any device is connected
     useEffect(() => {
         if (!isStartedSearching) return;
 
-        const serverPing = setInterval(() => {
-            async function pingServer() {
+        const serverPing = setInterval(async () => {
+            console.log("Pinging server to check device connection...");
+            const isConnected = await checkServerForConnection(magicLink);
 
+            if (isConnected) {
+                setPairingState("connected");
+                setIsStartedSearching(false);
             }
-
-            pingServer();
         }, 5000);
 
         return () => clearInterval(serverPing);
     }, [isStartedSearching]);
-
-    // Check the server once whenever the popup is opened
-    useEffect(() => {
-        function checkServerForDevice() {
-            console.log("Checking server for device connection...");
-            console.log("No device connected");
-        }
-
-        checkServerForDevice();
-    }, []);
 
     return (
         <Card className="w-full h-full card">
