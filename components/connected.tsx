@@ -12,8 +12,13 @@ import { IconBrandChrome } from "@tabler/icons-react";
 import { IconBrandAndroid } from "@tabler/icons-react";
 import { Button } from "./ui/button";
 import { IconArrowNarrowRight } from "@tabler/icons-react";
+import { IconExclamationCircle } from '@tabler/icons-react';
+
+type Tab = chrome.tabs.Tab;
 
 const Connected = () => {
+    const [currentTab, setCurrentTab] = useState<Tab | null>(null);
+
     async function getCurrentTab() {
         const options = {
             active: true,
@@ -26,9 +31,9 @@ const Connected = () => {
 
     useEffect(() => {
         getCurrentTab().then((tab) => {
-            console.log("Current Tab:", tab);
+            // if (tab) setCurrentTab(tab);
         });
-    })
+    });
 
     return (
         <Empty className="border-none w-full">
@@ -50,13 +55,27 @@ const Connected = () => {
                             <IconBrandAndroid /> Android
                         </Badge>
                     </div>
-                    <div className="mt-12 w-full min-h-28 border border-black/70 p-2 flex flex-col">
-                        <div className="">Current Tab Details</div>
-                        <div className="flex justify-end">
-                            <Button size={"sm"} variant={"destructive"}>
-                                Send Tab <IconArrowNarrowRight />
-                            </Button>
-                        </div>
+                    <div className="mt-12 w-full min-h-28 border-black/70 p-2 flex flex-col">
+                        {currentTab ? (
+                            <>
+                                <div className="">Current Tab Details</div>
+                                <span className="text-sm text-gray-500">
+                                    Title: {currentTab.title}
+                                </span>
+                                <div className="flex justify-end">
+                                    <Button size={"sm"} variant={"destructive"}>
+                                        Send Tab <IconArrowNarrowRight />
+                                    </Button>
+                                </div>
+                            </>
+                        ) : (
+                            <div className="flex flex-col items-center justify-center gap-2">
+                                <IconExclamationCircle size={28} className="text-red-300"/>
+                                <span className="text-sm ">
+                                    Could not load active tab details.
+                                </span>
+                            </div>
+                        )}
                     </div>
                 </EmptyDescription>
             </EmptyHeader>
