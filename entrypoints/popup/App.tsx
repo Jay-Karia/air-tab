@@ -19,13 +19,13 @@ function App() {
     const pairingState = useAtomValue(pairingStateAtom);
     const isStartedSearching = useAtomValue(startSearchingAtom);
 
-    // Ping the server every 3s to check if any device is connected
+    // Ping the server every 5s to check if any device is connected
     useEffect(() => {
         if (!isStartedSearching) return;
 
         const serverPing = setInterval(() => {
             console.log("Pinging server to check device connection...");
-        }, 3000);
+        }, 5000);
 
         return () => clearInterval(serverPing);
     }, [isStartedSearching]);
