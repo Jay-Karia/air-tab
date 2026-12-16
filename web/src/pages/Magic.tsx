@@ -26,6 +26,8 @@ import { SiMacos } from "react-icons/si";
 import { AiOutlineExclamationCircle } from "react-icons/ai";
 import { FaExclamation } from "react-icons/fa";
 import { GoDash } from "react-icons/go";
+import { CiCircleCheck } from "react-icons/ci";
+
 import { savePairing } from "../lib/indexed-db.ts";
 
 interface BrowserDetailsInterface {
@@ -314,7 +316,23 @@ function Magic() {
             </h1>
 
             {isConnected ? (
-                <>Connected</>
+                <div className="flex flex-col items-center min-h-screen">
+                    <div className="mt-14">
+                        <Card className="w-96 text-center">
+                            <CardHeader>
+                                <div className="mx-auto mb-2 w-12 h-12 flex items-center justify-center rounded-full">
+                                    <CiCircleCheck className="w-8 h-8 text-green-500" />
+                                </div>
+                                <CardTitle className="text-lg">
+                                    Connected Successfully
+                                </CardTitle>
+                                <CardDescription className="mb-4">
+                                    You can now close this tab.
+                                </CardDescription>
+                            </CardHeader>
+                        </Card>
+                    </div>
+                </div>
             ) : (
                 <>
                     {loading ? (
