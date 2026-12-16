@@ -108,6 +108,7 @@ function Magic() {
     }
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setLoading(true);
         try {
             setInstanceId(searchParams.get("instanceId"));
@@ -117,7 +118,7 @@ function Magic() {
         } finally {
             setLoading(false);
         }
-    });
+    }, [searchParams]);
 
     if (!instanceId || !key) {
         return (
@@ -239,27 +240,63 @@ function Magic() {
                 setIsError(true);
             });
 
-        let subscription: PushSubscription;
+        // Registering service worker
+        navigator.serviceWorker.register("/sw.js");
+        const registration = await navigator.serviceWorker.ready.catch(
+            (error) => {
+                console.error("Service worker registration failed:", error);
+                setIsError(true);
+            },
+        );
 
-        try {
-            // Register the service worker
-            navigator.serviceWorker.register("/sw.js");
-            const registration = await navigator.serviceWorker.ready;
-
-            // Creating push subscription
-            subscription = await registration.pushManager.subscribe({
-                userVisibleOnly: true,
-                applicationServerKey: PUBLIC_VAPID_KEY,
-            });
-        } catch (error) {
+        if (!registration) {
             console.error(
-                "Service Worker registration or push subscription failed:",
-                error,
+                "Service worker registration failed: registration is undefined",
             );
             setIsError(true);
+            return;
         }
 
+        // Creating push subscription
+        const subscription = await registration.pushManager
+            .subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: PUBLIC_VAPID_KEY,
+            })
+            .catch((error) => {
+                console.error("Push subscription failed:", error);
+                setIsError(true);
+            });
+
         // Send the subscription to the server
+        await fetch(`${import.meta.env.VITE_SERVER_BASE_URL}api/register`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                instanceId,
+                key,
+                subscription,
+            }),
+        })
+            .then((res) => {
+                if (!res.ok) {
+                    console.error("Failed to register subscription on server");
+                    setIsError(true);
+                }
+                return res.json();
+            })
+            .then((data) => {
+                console.log(data.message);
+            })
+            .catch((error) => {
+                console.error(
+                    "Failed to register subscription on server:",
+                    error,
+                );
+                setIsError(true);
+            });
 
         setIsConnecting(false);
     }
