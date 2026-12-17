@@ -29,15 +29,12 @@ import { GoDash } from "react-icons/go";
 import { CiCircleCheck } from "react-icons/ci";
 
 import { savePairing } from "../lib/indexed-db.ts";
-import { getEnvInfo } from "../lib/utils";
+import { checkKeys, getEnvInfo } from "../lib/utils";
 
 interface BrowserDetailsInterface {
     icon: React.ReactNode;
     name: string;
 }
-
-const PUBLIC_VAPID_KEY =
-    "BEcBRqnrtvRjeyPrx_Toy4TGlLofcM6m2os4IIER3ZTgzSjmvTmEvMMj8R1pLLjREl5qHMcAFMUNKVlI1fYps_g";
 
 function Magic() {
     const [searchParams] = useSearchParams();
@@ -370,10 +367,28 @@ function Magic() {
 
         // Creating push subscription
         console.log("Creating push subscription...");
+        const applicationServerKey = import.meta.env.VITE_VAPID_PUBLIC_KEY;
+        const existingSubscription =
+            await registration.pushManager.getSubscription();
+
+        if (existingSubscription) {
+            const existingKey =
+                existingSubscription.options.applicationServerKey;
+            if (existingKey && !checkKeys(existingKey, applicationServerKey)) {
+                await existingSubscription.unsubscribe().catch((error) => {
+                    console.error(
+                        "Failed to unsubscribe existing subscription:",
+                        error,
+                    );
+                    setIsError(true);
+                });
+            }
+        }
+
         const subscription = await registration.pushManager
             .subscribe({
                 userVisibleOnly: true,
-                applicationServerKey: PUBLIC_VAPID_KEY,
+                applicationServerKey,
             })
             .catch((error) => {
                 console.error("Push subscription failed:", error);

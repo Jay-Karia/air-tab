@@ -3,6 +3,7 @@ import cors from "cors";
 import { redis } from "./db.js";
 import dotenv from "dotenv";
 import { cache } from "./cache.js";
+import * as webpush from "web-push";
 
 const app: Express = express();
 const PORT = process.env.PORT || 8000;
@@ -174,7 +175,7 @@ app.post("/api/check-link", async (req: Request, res: Response) => {
             return res.json({
                 success: true,
                 expired: data.expired,
-            })
+            });
         } else {
             return res.json({
                 success: true,
@@ -188,6 +189,10 @@ app.post("/api/check-link", async (req: Request, res: Response) => {
             message: "Failed to retrieve magic link from Redis",
         });
     }
+});
+
+app.post("/api/send", async (req: Request, res: Response) => {
+    return res.json({ success: true, message: "Notification sent" });
 });
 
 app.listen(PORT, () => {
