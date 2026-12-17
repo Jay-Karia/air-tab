@@ -19,9 +19,12 @@ export default defineConfig({
                     required: ["none"]
                 }
             }
-        }
+        },
     },
     vite: () => ({
         plugins: [tailwindcss()],
+        build: {
+            sourcemap: true,
+        }
     }),
 });

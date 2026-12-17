@@ -1,41 +1,46 @@
 import { SITE_BASE_URL } from "@/globals";
 
-function getBrowserName(): string | null {
-    const brands = navigator.userAgentData?.brands ?? [];
-    const real = brands.find((b) => !/Not.?A.?Brand|Chromium/i.test(b.brand));
+export type BrowserName =
+    | "Chrome"
+    | "Edge"
+    | "Firefox"
+    | "Safari"
+    | "Opera"
+    | "Unknown";
+export type OsName =
+    | "Windows"
+    | "macOS"
+    | "Linux"
+    | "Android"
+    | "iOS"
+    | "Unknown";
 
-    if (real) return real.brand;
-    if (brands.some((b) => b.brand === "Chromium")) return "Chromium";
-
-    return null;
+export interface EnvInfo {
+    browserName: BrowserName;
+    osName: OsName;
 }
 
-function getBrowserNameFromUA() {
-    const ua = navigator.userAgent;
+export function getEnvInfo(ua: string = navigator.userAgent): EnvInfo {
+    let browser: BrowserName = "Unknown";
+    if (/Edg\//.test(ua)) browser = "Edge";
+    else if (/OPR\//.test(ua)) browser = "Opera";
+    else if (/Firefox\/|FxiOS\//.test(ua)) browser = "Firefox";
+    else if (/Chrome\/|CriOS\//.test(ua)) browser = "Chrome";
+    else if (/Safari\//.test(ua)) browser = "Safari";
 
-    if (ua.includes("Edg/")) return "Microsoft Edge";
-    if (ua.includes("OPR/") || ua.includes("Opera")) return "Opera";
-    if (ua.includes("Firefox/")) return "Firefox";
-    if (ua.includes("Chrome/")) return "Chrome";
-    if (ua.includes("Safari/")) return "Safari";
-    return "Unknown";
-}
+    let os: OsName = "Unknown";
+    if (/Android/.test(ua)) os = "Android";
+    else if (/iPhone|iPad|iPod/.test(ua)) os = "iOS";
+    else if (/Windows/.test(ua)) os = "Windows";
+    else if (/Mac OS X|Macintosh/.test(ua)) os = "macOS";
+    else if (/Linux|X11/.test(ua)) os = "Linux";
 
-const OS_NAMES: any = {
-    win: "Windows",
-    mac: "macOS",
-    linux: "Linux",
-};
-
-async function getOSName() {
-    const { os } = await chrome.runtime.getPlatformInfo();
-    return OS_NAMES[os] ?? os;
+    return { browserName: browser, osName: os };
 }
 
 export async function generateMagicLink(): Promise<string> {
     const instanceId = crypto.randomUUID();
-    const platform = await getOSName();
-    const browser = getBrowserName() ?? getBrowserNameFromUA();
+    const { browserName: browser, osName: platform } = getEnvInfo();
 
     const key = await window.crypto.subtle.generateKey(
         {

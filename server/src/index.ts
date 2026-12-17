@@ -48,6 +48,7 @@ app.post("/api/register", async (req: Request, res: Response) => {
     }
     try {
         await redis.set(instanceId, JSON.stringify(details));
+        res.json({ success: true, message: "Registration successful" });
     } catch (error) {
         console.error("Failed to store subscription in Redis:", error);
         return res.status(500).json({
@@ -63,8 +64,6 @@ app.post("/api/register", async (req: Request, res: Response) => {
         osName,
     }
     cache.set(instanceId, cacheDetails);
-
-    res.json({ success: true, message: "Registration successful" });
 });
 
 app.post("/api/status/:instanceId", async (req: Request, res: Response) => {
@@ -83,17 +82,16 @@ app.post("/api/status/:instanceId", async (req: Request, res: Response) => {
     } else {
         console.log("Server: Checking Redis for instanceId:", instanceId);
         try {
-            const data = await redis.get(instanceId as string);
+            const data: any = await redis.get(instanceId as string);
             if (data) {
-                const parsedData = JSON.parse(data as string);
                 // Update the cache
                 const cacheDetails = {
                     connected: true,
-                    browserName: parsedData.browserName,
-                    osName: parsedData.osName,
+                    browserName: data.browserName,
+                    osName: data.osName,
                 }
                 cache.set(instanceId as string, cacheDetails);
-                return res.json({ success: true, connected: true, browserName: parsedData.browserName, osName: parsedData.osName });
+                return res.json({ success: true, connected: true, browserName: data.browserName, osName: data.osName });
             } else {
                 return res.json({ success: true, connected: false });
             }

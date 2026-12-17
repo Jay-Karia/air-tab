@@ -213,6 +213,7 @@ function Magic() {
     async function handleConnect() {
         setIsConnecting(true);
         // Save instanceId and key to IndexedDB
+        console.log("Saving instance id and ket to indexed db...")
         try {
             if (!("indexedDB" in window)) {
                 console.error("This browser doesn't support IndexedDB");
@@ -231,6 +232,7 @@ function Magic() {
         }
 
         // Request for notification permission
+        console.log("Requesting notification permission...")
         Notification.requestPermission()
             .then((permission) => {
                 if (permission === "denied") {
@@ -245,6 +247,7 @@ function Magic() {
             });
 
         // Registering service worker
+        console.log("Registering service worker...")
         navigator.serviceWorker.register("/sw.js");
         const registration = await navigator.serviceWorker.ready.catch(
             (error) => {
@@ -262,6 +265,7 @@ function Magic() {
         }
 
         // Creating push subscription
+        console.log("Creating push subscription...")
         const subscription = await registration.pushManager
             .subscribe({
                 userVisibleOnly: true,
@@ -276,6 +280,7 @@ function Magic() {
         const { browserName, osName } = getEnvInfo();
 
         // Send the subscription to the server
+        console.log("Sending subscription to server...")
         await fetch(`${import.meta.env.VITE_SERVER_BASE_URL}api/register`, {
             method: "POST",
             headers: {
