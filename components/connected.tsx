@@ -6,18 +6,29 @@ import {
     EmptyMedia,
     EmptyTitle,
 } from "@/components/ui/empty";
-import { IconLinkPlus, IconWorld } from "@tabler/icons-react";
+import {
+    IconBrandApple,
+    IconBrandEdge,
+    IconBrandFirefox,
+    IconBrandSafari,
+    IconLinkPlus,
+    IconWorld,
+} from "@tabler/icons-react";
 import { Badge } from "@/components/ui/badge";
 import { IconBrandChrome } from "@tabler/icons-react";
 import { IconBrandAndroid } from "@tabler/icons-react";
 import { Button } from "./ui/button";
 import { IconArrowNarrowRight } from "@tabler/icons-react";
 import { IconExclamationCircle } from "@tabler/icons-react";
+import { useAtomValue } from "jotai";
+import { connectedDeviceDetailsAtom } from "@/atoms";
+import { IconSettingsQuestion } from '@tabler/icons-react';
 
 type Tab = chrome.tabs.Tab;
 
 const Connected = () => {
     const [currentTab, setCurrentTab] = useState<Tab | null>(null);
+    const deviceDetails = useAtomValue(connectedDeviceDetailsAtom);
 
     async function getCurrentTab() {
         const options = {
@@ -35,6 +46,74 @@ const Connected = () => {
         });
     });
 
+    function getBrowserBadge(browserName: string | undefined): React.ReactNode {
+        if (!browserName)
+            return (
+                <Badge variant={"default"} className="">
+                    <IconWorld /> Unknown Browser
+                </Badge>
+            );
+
+        if (browserName.includes("chrome"))
+            return (
+                <Badge variant={"default"} className="">
+                    <IconBrandChrome /> {browserName}
+                </Badge>
+            );
+        else if (browserName.includes("firefox"))
+            return (
+                <Badge variant={"default"} className="">
+                    <IconBrandFirefox /> {browserName}
+                </Badge>
+            );
+        else if (browserName.includes("edge"))
+            return (
+                <Badge variant={"default"} className="">
+                    <IconBrandEdge /> {browserName}
+                </Badge>
+            );
+        else if (browserName.includes("safari"))
+            return (
+                <Badge variant={"default"} className="">
+                    <IconBrandSafari /> {browserName}
+                </Badge>
+            );
+        else
+            return (
+                <Badge variant={"default"} className="">
+                    <IconWorld /> {browserName}
+                </Badge>
+            );
+    }
+
+    function getOsBadge(osName: string | undefined): React.ReactNode {
+        if (!osName)
+            return (
+                <Badge variant={"default"} className="bg-yellow-100">
+                    <IconSettingsQuestion /> Unknown OS
+                </Badge>
+            );
+
+        if (osName.includes("android"))
+            return (
+                <Badge variant={"default"} className="bg-yellow-100">
+                    <IconBrandAndroid /> {osName}
+                </Badge>
+            );
+        else if (osName.includes("ios"))
+            return (
+                <Badge variant={"default"} className="bg-yellow-100">
+                    <IconBrandApple /> {osName}
+                </Badge>
+            );
+        else
+            return (
+                <Badge variant={"default"} className="bg-yellow-100">
+                    <IconSettingsQuestion /> {osName}
+                </Badge>
+            );
+    }
+
     return (
         <Empty className="border-none w-full">
             <EmptyHeader className="w-full">
@@ -48,12 +127,10 @@ const Connected = () => {
                 </EmptyTitle>
                 <EmptyDescription className="w-full flex justify-center flex-col">
                     <div className="flex gap-4 mt-2 justify-center">
-                        <Badge variant={"default"} className="">
-                            <IconBrandChrome /> Chrome
-                        </Badge>
-                        <Badge variant={"destructive"} className="bg-yellow-100">
-                            <IconBrandAndroid /> Android
-                        </Badge>
+                        {getBrowserBadge(
+                            deviceDetails.browser?.toLocaleLowerCase(),
+                        )}
+                        {getOsBadge(deviceDetails.os?.toLocaleLowerCase())}
                     </div>
                     <div className="mt-8 w-full min-h-28 border-black/70 p-2 flex flex-col">
                         {currentTab ? (
