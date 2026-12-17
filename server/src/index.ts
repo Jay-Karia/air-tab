@@ -1,5 +1,5 @@
 import express, { type Express, type Request, type Response } from "express";
-import cors, { type CorsOptions } from "cors";
+import cors from "cors";
 import { redis } from "./db.js";
 import dotenv from "dotenv";
 import { cache } from "./cache.js";
@@ -15,15 +15,7 @@ type CacheDetails = {
     osName?: string;
 };
 
-// CORS
-const corsOptions: CorsOptions = {
-    origin: ["http://localhost:5173"],
-    methods: ["GET", "POST"],
-    credentials: true,
-    optionsSuccessStatus: 204,
-};
-
-app.use(cors(corsOptions));
+app.use(cors());
 app.use(express.json());
 
 app.get("/", (req: Request, res: Response) => {
