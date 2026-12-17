@@ -2,7 +2,11 @@ import "./App.css";
 import blackAndWhiteLogo from "../../assets/logo-bnw.png";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import NotConnected from "@/components/not-connected";
-import { IconBrandGithubFilled } from "@tabler/icons-react";
+import {
+    IconBrandGithubFilled,
+    IconExternalLinkOff,
+    IconUnlink,
+} from "@tabler/icons-react";
 import { IconBookFilled } from "@tabler/icons-react";
 import {
     Tooltip,
@@ -42,7 +46,7 @@ function App() {
             setConnectedDeviceDetails({
                 browser: serverResponse.browserName,
                 os: serverResponse.osName,
-            })
+            });
 
             if (serverResponse.connected) {
                 setPairingState("connected");
@@ -52,6 +56,10 @@ function App() {
 
         return () => clearInterval(serverPing);
     }, [isStartedSearching]);
+
+    function handleUnlink() {
+        console.log("Unlinking device...");
+    }
 
     return (
         <Card className="w-full h-full card">
@@ -100,6 +108,18 @@ function App() {
                             title="Checking for a connected device"
                         >
                             <span className="ping-signal" aria-hidden="true" />
+                        </div>
+                    )}
+                    {pairingState === "connected" && (
+                        <div>
+                            <IconUnlink
+                                size={20}
+                                color="#d9d9d9"
+                                opacity={0.7}
+                                className="hover:cursor-pointer hover:opacity-100 transition-opacity duration-200"
+                                onClick={handleUnlink}
+                                title="Unlink Device"
+                            />
                         </div>
                     )}
                 </div>
