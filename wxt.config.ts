@@ -12,6 +12,14 @@ export default defineConfig({
         name: "AirTab",
         host_permissions: ["http://localhost:8000/*"],
         permissions: ["activeTab"],
+        browser_specific_settings: {
+            "gecko": {
+                "id": "airtab",
+                "data_collection_permissions": {
+                    required: ["none"]
+                }
+            }
+        }
     },
     vite: () => ({
         plugins: [tailwindcss()],
