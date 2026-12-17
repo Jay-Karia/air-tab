@@ -21,23 +21,24 @@ const ConnectDevice = () => {
 
     useEffect(() => {
         setStartSearching(true);
-        if (magicLink || generating.current) return;
-
         // Check the current magic link if it has expired
-        fetch("/api/check-link", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ magicLink }),
-        })
-            .then((response) => response.json())
-            .then((data) => {
-                if (data.success && data.expired) setMagicLink("");
-            })
-            .catch((error) => {
-                console.error("Error checking magic link:", error);
-            });
+        // fetch(`${import.meta.env.WXT_SERVER_BASE_URL}api/check-link`, {
+        //     method: "POST",
+        //     headers: {
+        //         "Content-Type": "application/json",
+        //     },
+        //     body: JSON.stringify({ magicLink }),
+        // })
+        //     .then((response) => response.json())
+        //     .then((data) => {
+        //         console.log(data);
+        //         if (data.success && data.expired) setMagicLink("");
+        //     })
+        //     .catch((error) => {
+        //         console.error("Error checking magic link:", error);
+        //     });
+
+        if (magicLink || generating.current) return;
 
         generating.current = true;
         generateMagicLink()
@@ -45,18 +46,21 @@ const ConnectDevice = () => {
                 setMagicLink(magicLink);
 
                 // Send the magic link to server for expiring handling
-                fetch(`${import.meta.env.WXT_SERVER_BASE_URL}api/register-link`, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({ magicLink }),
-                }).catch((error) => {
-                    console.error(
-                        "Error registering magic link on server:",
-                        error,
-                    );
-                });
+                // fetch(
+                //     `${import.meta.env.WXT_SERVER_BASE_URL}api/register-link`,
+                //     {
+                //         method: "POST",
+                //         headers: {
+                //             "Content-Type": "application/json",
+                //         },
+                //         body: JSON.stringify({ magicLink }),
+                //     },
+                // ).catch((error) => {
+                //     console.error(
+                //         "Error registering magic link on server:",
+                //         error,
+                //     );
+                // });
             })
             .catch((error) => {
                 generating.current = false;

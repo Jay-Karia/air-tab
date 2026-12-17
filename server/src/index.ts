@@ -17,6 +17,7 @@ type CacheDetails = {
 
 app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 app.get("/", (req: Request, res: Response) => {
     res.send("AirTab Server is running");
@@ -173,9 +174,12 @@ app.post("/api/check-link", async (req: Request, res: Response) => {
             return res.json({
                 success: true,
                 expired: data.expired,
-            });
+            })
         } else {
-            return res.json({ success: true, expired: true });
+            return res.json({
+                success: true,
+                expired: true,
+            });
         }
     } catch (error) {
         console.error("Failed to retrieve magic link from Redis:", error);

@@ -126,7 +126,7 @@ function Magic() {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
-                    magicLink: searchParams.toString(),
+                    magicLink: window.location.href,
                 }),
             })
                 .then((response) => response.json())
