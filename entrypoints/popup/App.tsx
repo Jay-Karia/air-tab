@@ -58,7 +58,26 @@ function App() {
     }, [isStartedSearching]);
 
     function handleUnlink() {
-        console.log("Unlinking device...");
+        const url = new URL(magicLink);
+        const instanceId = url.searchParams.get("instanceId");
+        fetch(
+            `${import.meta.env.WXT_SERVER_BASE_URL}api/unregister/${instanceId}`,
+            {
+                method: "POST",
+            },
+        )
+            .then((response) => response.json())
+            .then((data) => {
+                if (data.success) {
+                    console.log("Device unlinked successfully");
+                    setPairingState("not-connected");
+                } else {
+                    console.error("Failed to unlink device:", data.message);
+                }
+            })
+            .catch((error) => {
+                console.error("Error while unlinking device:", error);
+            });
     }
 
     return (

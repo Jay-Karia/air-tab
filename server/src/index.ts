@@ -97,6 +97,28 @@ app.post("/api/status/:instanceId", async (req: Request, res: Response) => {
     }
 });
 
+app.post("/api/unregister/:instanceId", async (req: Request, res: Response) => {
+    const { instanceId } = req.params;
+    if (!instanceId) {
+        return res
+            .status(400)
+            .json({ success: false, message: "Missing instanceId" });
+    }
+
+    try {
+        await redis.del(instanceId as string);
+        // Remove from cache
+        cache.del(instanceId as string);
+        return res.json({ success: true, message: "Un-registration successful" });
+    } catch (error) {
+        console.error("Failed to remove subscription from Redis:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to remove subscription from Redis",
+        });
+    }
+});
+
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
 });
