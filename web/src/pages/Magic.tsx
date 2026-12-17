@@ -275,39 +275,39 @@ function Magic() {
         // Get browser and OS details
         const { browserName, osName } = getEnvInfo();
 
-        console.log(browserName, osName);
-
         // Send the subscription to the server
-        // await fetch(`${import.meta.env.VITE_SERVER_BASE_URL}api/register`, {
-        //     method: "POST",
-        //     headers: {
-        //         "Content-Type": "application/json",
-        //     },
-        //     body: JSON.stringify({
-        //         instanceId,
-        //         subscription,
-        //     }),
-        // })
-        //     .then((res) => {
-        //         if (!res.ok) {
-        //             console.error("Failed to register subscription on server");
-        //             setIsError(true);
-        //         }
-        //         return res.json();
-        //     })
-        //     .then((data) => {
-        //         console.log(data.message);
-        //     })
-        //     .catch((error) => {
-        //         console.error(
-        //             "Failed to register subscription on server:",
-        //             error,
-        //         );
-        //         setIsError(true);
-        //     });
+        await fetch(`${import.meta.env.VITE_SERVER_BASE_URL}api/register`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                instanceId,
+                subscription,
+                browserName,
+                osName
+            }),
+        })
+            .then((res) => {
+                if (!res.ok) {
+                    console.error("Failed to register subscription on server");
+                    setIsError(true);
+                }
+                return res.json();
+            })
+            .then((data) => {
+                console.log(data.message);
+            })
+            .catch((error) => {
+                console.error(
+                    "Failed to register subscription on server:",
+                    error,
+                );
+                setIsError(true);
+            });
 
-        // setIsConnecting(false);
-        // setIsConnected(true);
+        setIsConnecting(false);
+        setIsConnected(true);
     }
 
     return (

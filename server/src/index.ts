@@ -9,6 +9,12 @@ const PORT = process.env.PORT || 8000;
 
 dotenv.config();
 
+type CacheDetails = {
+    connected: boolean;
+    browserName?: string;
+    osName?: string;
+};
+
 // CORS
 const corsOptions: CorsOptions = {
     origin: ["http://localhost:5173"],
@@ -26,7 +32,7 @@ app.get("/", (req: Request, res: Response) => {
 
 app.post("/api/register", async (req: Request, res: Response) => {
     // Check for instanceId and subscription object
-    const { instanceId, subscription } = req.body;
+    const { instanceId, subscription, browserName, osName } = req.body;
     if (!instanceId || !subscription) {
         return res.status(400).json({
             success: false,
@@ -35,8 +41,13 @@ app.post("/api/register", async (req: Request, res: Response) => {
     }
 
     // Store the key-value pair to db
+    const details = {
+        subscription,
+        browserName,
+        osName,
+    }
     try {
-        await redis.set(instanceId, JSON.stringify(subscription));
+        await redis.set(instanceId, JSON.stringify(details));
     } catch (error) {
         console.error("Failed to store subscription in Redis:", error);
         return res.status(500).json({
@@ -46,7 +57,12 @@ app.post("/api/register", async (req: Request, res: Response) => {
     }
 
     // Update the cache
-    cache.set(instanceId, true);
+    const cacheDetails = {
+        connected: true,
+        browserName,
+        osName,
+    }
+    cache.set(instanceId, cacheDetails);
 
     res.json({ success: true, message: "Registration successful" });
 });
@@ -62,23 +78,30 @@ app.post("/api/status/:instanceId", async (req: Request, res: Response) => {
     // Check the cache first
     if (cache.has(instanceId as string)) {
         console.log("Server: Checking cache for instanceId:", instanceId);
-        return res.json({ success: true, connected: true });
+        const cacheData = cache.get(instanceId as string) as CacheDetails;
+        return res.json({ success: true, connected: true, browserName: cacheData?.browserName, osName: cacheData?.osName });
     } else {
-        // Check the redis database
-        console.log("Server: Checking redis for instanceId:", instanceId);
+        console.log("Server: Checking Redis for instanceId:", instanceId);
         try {
-            const subscription = await redis.get(instanceId as string);
-            if (subscription) {
-                cache.set(instanceId as string, true);
-                return res.json({ success: true, connected: true });
+            const data = await redis.get(instanceId as string);
+            if (data) {
+                const parsedData = JSON.parse(data as string);
+                // Update the cache
+                const cacheDetails = {
+                    connected: true,
+                    browserName: parsedData.browserName,
+                    osName: parsedData.osName,
+                }
+                cache.set(instanceId as string, cacheDetails);
+                return res.json({ success: true, connected: true, browserName: parsedData.browserName, osName: parsedData.osName });
             } else {
                 return res.json({ success: true, connected: false });
             }
         } catch (error) {
-            console.error("Failed to check subscription in Redis:", error);
+            console.error("Failed to retrieve subscription from Redis:", error);
             return res.status(500).json({
                 success: false,
-                message: "Failed to check subscription in Redis",
+                message: "Failed to retrieve subscription from Redis",
             });
         }
     }

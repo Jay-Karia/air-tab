@@ -1,6 +1,3 @@
-import NodeCache from "node-cache"
+import NodeCache from "node-cache";
 
-export const cache = new NodeCache({
-  stdTTL: 300,
-  checkperiod: 60,
-})
+export const cache = new NodeCache({ stdTTL: 300, checkperiod: 60 });
