@@ -19,8 +19,34 @@ const ConnectDevice = () => {
     const pairingState = useAtomValue(pairingStateAtom);
     const setStartSearching = useSetAtom(startSearchingAtom);
 
-    useEffect( () => {
+    useEffect(() => {
         setStartSearching(true);
+
+        // Check if the current magic link has expired
+        if (magicLink && magicLink.length > 0) {
+            console.log("Checking magic link expiration...");
+            fetch(`${import.meta.env.WXT_SERVER_BASE_URL}api/check-link`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ magicLink }),
+            })
+                .then((res) => res.json())
+                .then((data) => {
+                    if (data.success && data.expired) {
+                        console.log("Magic link has expired.");
+                        setMagicLink("");
+                        generating.current = false;
+                    }
+                })
+                .catch((error) => {
+                    console.error(
+                        "Error checking magic link expiration on server:",
+                        error,
+                    );
+                });
+        }
 
         if (magicLink || generating.current) return;
 
