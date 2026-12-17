@@ -29,6 +29,7 @@ import { GoDash } from "react-icons/go";
 import { CiCircleCheck } from "react-icons/ci";
 
 import { savePairing } from "../lib/indexed-db.ts";
+import { getEnvInfo } from "../lib/utils";
 
 interface BrowserDetailsInterface {
     icon: React.ReactNode;
@@ -271,37 +272,42 @@ function Magic() {
                 setIsError(true);
             });
 
-        // Send the subscription to the server
-        await fetch(`${import.meta.env.VITE_SERVER_BASE_URL}api/register`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-                instanceId,
-                subscription,
-            }),
-        })
-            .then((res) => {
-                if (!res.ok) {
-                    console.error("Failed to register subscription on server");
-                    setIsError(true);
-                }
-                return res.json();
-            })
-            .then((data) => {
-                console.log(data.message);
-            })
-            .catch((error) => {
-                console.error(
-                    "Failed to register subscription on server:",
-                    error,
-                );
-                setIsError(true);
-            });
+        // Get browser and OS details
+        const { browserName, osName } = getEnvInfo();
 
-        setIsConnecting(false);
-        setIsConnected(true);
+        console.log(browserName, osName);
+
+        // Send the subscription to the server
+        // await fetch(`${import.meta.env.VITE_SERVER_BASE_URL}api/register`, {
+        //     method: "POST",
+        //     headers: {
+        //         "Content-Type": "application/json",
+        //     },
+        //     body: JSON.stringify({
+        //         instanceId,
+        //         subscription,
+        //     }),
+        // })
+        //     .then((res) => {
+        //         if (!res.ok) {
+        //             console.error("Failed to register subscription on server");
+        //             setIsError(true);
+        //         }
+        //         return res.json();
+        //     })
+        //     .then((data) => {
+        //         console.log(data.message);
+        //     })
+        //     .catch((error) => {
+        //         console.error(
+        //             "Failed to register subscription on server:",
+        //             error,
+        //         );
+        //         setIsError(true);
+        //     });
+
+        // setIsConnecting(false);
+        // setIsConnected(true);
     }
 
     return (
