@@ -52,6 +52,8 @@ function Magic() {
     const [isNotificationDenied, setIsNotificationDenied] = useState(false);
     const [isConnected, setIsConnected] = useState(false);
     const [isMagicLinkExpired, setIsMagicLinkExpired] = useState(false);
+    const [isDeviceAlreadyConnected, setIsDeviceAlreadyConnected] =
+        useState(false);
 
     function getBrowserIcon(browser: string | null): BrowserDetailsInterface {
         if (!browser)
@@ -137,12 +139,38 @@ function Magic() {
                 .catch((error) => {
                     console.error("Error checking magic link expiry:", error);
                 });
+
+            // Check if any device is already connected with this magic link
+            if (!instanceId) return;
+            fetch(
+                `${import.meta.env.VITE_SERVER_BASE_URL}api/status/${instanceId}`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                },
+            )
+                .then((res) => {
+                    return res.json();
+                })
+                .then((data) => {
+                    if (data.success && data.connected) {
+                        setIsDeviceAlreadyConnected(true);
+                    }
+                })
+                .catch((error) => {
+                    console.error(
+                        "Error checking device connection status:",
+                        error,
+                    );
+                });
         } catch (error) {
             console.error(error);
         } finally {
             setLoading(false);
         }
-    }, [searchParams]);
+    }, [searchParams, instanceId]);
 
     if (!instanceId || !key) {
         return (
@@ -252,6 +280,40 @@ function Magic() {
             </div>
         );
     }
+
+    if (isDeviceAlreadyConnected) {
+        return (
+            <div className="flex flex-col items-center min-h-screen">
+                <div className="mt-14">
+                    <Card className="w-96 text-center">
+                        <CardHeader>
+                            <div className="mx-auto mb-2 w-12 h-12 flex items-center justify-center rounded-full">
+                                <AiOutlineExclamationCircle className="w-8 h-8 text-red-500" />
+                            </div>
+                            <CardTitle className="text-lg">
+                                Device already connected
+                            </CardTitle>
+                            <CardDescription>
+                                The device is already connected with this magic
+                                link. Please disconnect the device and try
+                                again.
+                            </CardDescription>
+                            <Button
+                                className="mt-4"
+                                variant={"secondary"}
+                                onClick={() => {
+                                    window.location.reload();
+                                }}
+                            >
+                                Refresh
+                            </Button>
+                        </CardHeader>
+                    </Card>
+                </div>
+            </div>
+        );
+    }
+
     async function handleConnect() {
         setIsConnecting(true);
         // Save instanceId and key to IndexedDB
