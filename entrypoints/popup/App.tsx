@@ -55,7 +55,7 @@ function App() {
         }, 5000);
 
         return () => clearInterval(serverPing);
-    }, [isStartedSearching]);
+    }, [isStartedSearching, magicLink]);
 
     function handleUnlink() {
         const url = new URL(magicLink);
