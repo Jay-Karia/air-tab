@@ -22,6 +22,8 @@ const ConnectDevice = () => {
     useEffect(() => {
         setStartSearching(true);
 
+        let isMagicLinkExpired = true;
+
         // Check if the current magic link has expired
         if (magicLink && magicLink.length > 0) {
             console.log("Checking magic link expiration...");
@@ -37,7 +39,11 @@ const ConnectDevice = () => {
                     if (data.success && data.expired) {
                         console.log("Magic link has expired.");
                         setMagicLink("");
+                        isMagicLinkExpired = true;
                         generating.current = false;
+                    } else if (data.success && !data.expired) {
+                        console.log("Magic link is still valid.");
+                        isMagicLinkExpired = false;
                     }
                 })
                 .catch((error) => {
@@ -48,7 +54,7 @@ const ConnectDevice = () => {
                 });
         }
 
-        if (magicLink || generating.current) return;
+        if (magicLink || generating.current || !isMagicLinkExpired) return;
 
         generating.current = true;
         console.log("Generating magic link...");
