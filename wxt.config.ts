@@ -25,6 +25,10 @@ export default defineConfig({
         plugins: [tailwindcss()],
         build: {
             sourcemap: true,
+        },
+        server: {
+            host: "localhost",
+            port: 8000,
         }
     }),
 });

@@ -33,12 +33,14 @@ const Connected = () => {
     const deviceDetails = useAtomValue(connectedDeviceDetailsAtom);
 
     async function getCurrentTab() {
+        const api = globalThis.browser ?? globalThis.chrome;
+
         const options = {
             active: true,
             lastFocusedWindow: true,
         };
 
-        const [tab] = await chrome.tabs.query(options);
+        const [tab] = await api.tabs.query(options);
         return tab;
     }
 
