@@ -11,7 +11,9 @@ import {
     IconBrandEdge,
     IconBrandFirefox,
     IconBrandSafari,
+    IconBrandWindows,
     IconLinkPlus,
+    IconBrandQq,
     IconWorld,
 } from "@tabler/icons-react";
 import { Badge } from "@/components/ui/badge";
@@ -104,6 +106,24 @@ const Connected = () => {
             return (
                 <Badge variant={"default"} className="bg-yellow-100">
                     <IconBrandApple /> {osName}
+                </Badge>
+            );
+        else if (osName.includes("windows"))
+            return (
+                <Badge variant={"default"} className="bg-yellow-100">
+                    <IconBrandWindows /> {osName}
+                </Badge>
+            );
+        else if (osName.includes("mac"))
+            return (
+                <Badge variant={"default"} className="bg-yellow-100">
+                    <IconBrandApple /> {osName}
+                </Badge>
+            );
+        else if (osName.includes("linux"))
+            return (
+                <Badge variant={"default"} className="bg-yellow-100">
+                    <IconBrandQq /> {osName}
                 </Badge>
             );
         else

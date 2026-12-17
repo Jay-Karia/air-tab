@@ -13,6 +13,7 @@ import ConnectDevice from "@/components/connect-device";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { useEffect } from "react";
 import {
+    connectedDeviceDetailsAtom,
     magicLinkAtom,
     pageAtom,
     pairingStateAtom,
@@ -27,6 +28,7 @@ function App() {
     const [isStartedSearching, setIsStartedSearching] =
         useAtom(startSearchingAtom);
     const magicLink = useAtomValue(magicLinkAtom);
+    const setConnectedDeviceDetails = useSetAtom(connectedDeviceDetailsAtom);
 
     // Ping the server every 5s to check if any device is connected
     useEffect(() => {
@@ -35,9 +37,14 @@ function App() {
 
         const serverPing = setInterval(async () => {
             console.log("Pinging server to check device connection...");
-            const isConnected = await checkServerForConnection(magicLink);
+            const serverResponse = await checkServerForConnection(magicLink);
 
-            if (isConnected) {
+            setConnectedDeviceDetails({
+                browser: serverResponse.browserName,
+                os: serverResponse.osName,
+            })
+
+            if (serverResponse.connected) {
                 setPairingState("connected");
                 setIsStartedSearching(false);
             }
