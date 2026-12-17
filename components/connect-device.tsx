@@ -22,6 +22,7 @@ const ConnectDevice = () => {
         generateMagicLink()
             .then((magicLink) => {
                 setMagicLink(magicLink);
+                // Send the magic link to server for expiring handling
             })
             .catch((error) => {
                 generating.current = false;

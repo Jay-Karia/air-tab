@@ -51,6 +51,7 @@ function Magic() {
     const [isConnecting, setIsConnecting] = useState(false);
     const [isNotificationDenied, setIsNotificationDenied] = useState(false);
     const [isConnected, setIsConnected] = useState(false);
+    const [isMagicLinkExpired, setIsMagicLinkExpired] = useState(false);
 
     function getBrowserIcon(browser: string | null): BrowserDetailsInterface {
         if (!browser)
@@ -117,6 +118,8 @@ function Magic() {
         try {
             setInstanceId(searchParams.get("instanceId"));
             setKey(searchParams.get("key"));
+            // Check server if the magic link is expired or not
+            setIsMagicLinkExpired(true);
         } catch (error) {
             console.error(error);
         } finally {
@@ -210,10 +213,31 @@ function Magic() {
         );
     }
 
+    if (isMagicLinkExpired) {
+        return (
+            <div className="flex flex-col items-center min-h-screen">
+                <div className="mt-14">
+                    <Card className="w-96 text-center">
+                        <CardHeader>
+                            <div className="mx-auto mb-2 w-12 h-12 flex items-center justify-center rounded-full">
+                                <AiOutlineExclamationCircle className="w-8 h-8 text-red-500" />
+                            </div>
+                            <CardTitle className="text-lg">
+                                Link expired
+                            </CardTitle>
+                            <CardDescription>
+                                The magic link has expired. Please generate a new one and try again.
+                            </CardDescription>
+                        </CardHeader>
+                    </Card>
+                </div>
+            </div>
+        );
+    }
     async function handleConnect() {
         setIsConnecting(true);
         // Save instanceId and key to IndexedDB
-        console.log("Saving instance id and ket to indexed db...")
+        console.log("Saving instance id and ket to indexed db...");
         try {
             if (!("indexedDB" in window)) {
                 console.error("This browser doesn't support IndexedDB");
@@ -232,7 +256,7 @@ function Magic() {
         }
 
         // Request for notification permission
-        console.log("Requesting notification permission...")
+        console.log("Requesting notification permission...");
         Notification.requestPermission()
             .then((permission) => {
                 if (permission === "denied") {
@@ -247,7 +271,7 @@ function Magic() {
             });
 
         // Registering service worker
-        console.log("Registering service worker...")
+        console.log("Registering service worker...");
         navigator.serviceWorker.register("/sw.js");
         const registration = await navigator.serviceWorker.ready.catch(
             (error) => {
@@ -265,7 +289,7 @@ function Magic() {
         }
 
         // Creating push subscription
-        console.log("Creating push subscription...")
+        console.log("Creating push subscription...");
         const subscription = await registration.pushManager
             .subscribe({
                 userVisibleOnly: true,
@@ -280,7 +304,7 @@ function Magic() {
         const { browserName, osName } = getEnvInfo();
 
         // Send the subscription to the server
-        console.log("Sending subscription to server...")
+        console.log("Sending subscription to server...");
         await fetch(`${import.meta.env.VITE_SERVER_BASE_URL}api/register`, {
             method: "POST",
             headers: {
@@ -290,7 +314,7 @@ function Magic() {
                 instanceId,
                 subscription,
                 browserName,
-                osName
+                osName,
             }),
         })
             .then((res) => {
