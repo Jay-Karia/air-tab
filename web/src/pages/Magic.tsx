@@ -118,8 +118,25 @@ function Magic() {
         try {
             setInstanceId(searchParams.get("instanceId"));
             setKey(searchParams.get("key"));
+
             // Check server if the magic link is expired or not
-            setIsMagicLinkExpired(true);
+            fetch(`${import.meta.env.VITE_SERVER_BASE_URL}api/check-link`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    magicLink: searchParams.toString(),
+                }),
+            })
+                .then((response) => response.json())
+                .then((data) => {
+                    if (data.success && data.expired)
+                        setIsMagicLinkExpired(true);
+                })
+                .catch((error) => {
+                    console.error("Error checking magic link expiry:", error);
+                });
         } catch (error) {
             console.error(error);
         } finally {
@@ -226,7 +243,8 @@ function Magic() {
                                 Link expired
                             </CardTitle>
                             <CardDescription>
-                                The magic link has expired. Please generate a new one and try again.
+                                The magic link has expired. Please generate a
+                                new one and try again.
                             </CardDescription>
                         </CardHeader>
                     </Card>

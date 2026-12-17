@@ -3,7 +3,12 @@ import { Button } from "./ui/button";
 import QRCode from "react-qr-code";
 import { useEffect, useRef } from "react";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
-import { magicLinkAtom, pageAtom, pairingStateAtom, startSearchingAtom } from "@/atoms";
+import {
+    magicLinkAtom,
+    pageAtom,
+    pairingStateAtom,
+    startSearchingAtom,
+} from "@/atoms";
 import { generateMagicLink } from "@/lib/magic";
 
 const ConnectDevice = () => {
@@ -12,17 +17,46 @@ const ConnectDevice = () => {
     const generating = useRef(false);
     const [copyLinkBtnText, setCopyLinkBtnText] = useState("Copy Link");
     const pairingState = useAtomValue(pairingStateAtom);
-    const setStartSearching = useSetAtom(startSearchingAtom)
+    const setStartSearching = useSetAtom(startSearchingAtom);
 
     useEffect(() => {
-        setStartSearching(true)
+        setStartSearching(true);
         if (magicLink || generating.current) return;
+
+        // Check the current magic link if it has expired
+        fetch("/api/check-link", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ magicLink }),
+        })
+            .then((response) => response.json())
+            .then((data) => {
+                if (data.success && data.expired) setMagicLink("");
+            })
+            .catch((error) => {
+                console.error("Error checking magic link:", error);
+            });
 
         generating.current = true;
         generateMagicLink()
             .then((magicLink) => {
                 setMagicLink(magicLink);
+
                 // Send the magic link to server for expiring handling
+                fetch(`${import.meta.env.WXT_SERVER_BASE_URL}api/register-link`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ magicLink }),
+                }).catch((error) => {
+                    console.error(
+                        "Error registering magic link on server:",
+                        error,
+                    );
+                });
             })
             .catch((error) => {
                 generating.current = false;
@@ -43,8 +77,8 @@ const ConnectDevice = () => {
     }
 
     if (pairingState === "connected") {
-        setCurrentPage("main")
-        setStartSearching(false)
+        setCurrentPage("main");
+        setStartSearching(false);
     }
 
     return (

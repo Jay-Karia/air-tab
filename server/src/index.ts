@@ -37,7 +37,7 @@ app.post("/api/register", async (req: Request, res: Response) => {
         subscription,
         browserName,
         osName,
-    }
+    };
     try {
         await redis.set(instanceId, JSON.stringify(details));
         res.json({ success: true, message: "Registration successful" });
@@ -54,7 +54,7 @@ app.post("/api/register", async (req: Request, res: Response) => {
         connected: true,
         browserName,
         osName,
-    }
+    };
     cache.set(instanceId, cacheDetails);
 });
 
@@ -70,7 +70,12 @@ app.post("/api/status/:instanceId", async (req: Request, res: Response) => {
     if (cache.has(instanceId as string)) {
         console.log("Server: Checking cache for instanceId:", instanceId);
         const cacheData = cache.get(instanceId as string) as CacheDetails;
-        return res.json({ success: true, connected: true, browserName: cacheData?.browserName, osName: cacheData?.osName });
+        return res.json({
+            success: true,
+            connected: true,
+            browserName: cacheData?.browserName,
+            osName: cacheData?.osName,
+        });
     } else {
         console.log("Server: Checking Redis for instanceId:", instanceId);
         try {
@@ -81,9 +86,14 @@ app.post("/api/status/:instanceId", async (req: Request, res: Response) => {
                     connected: true,
                     browserName: data.browserName,
                     osName: data.osName,
-                }
+                };
                 cache.set(instanceId as string, cacheDetails);
-                return res.json({ success: true, connected: true, browserName: data.browserName, osName: data.osName });
+                return res.json({
+                    success: true,
+                    connected: true,
+                    browserName: data.browserName,
+                    osName: data.osName,
+                });
             } else {
                 return res.json({ success: true, connected: false });
             }
@@ -109,12 +119,69 @@ app.post("/api/unregister/:instanceId", async (req: Request, res: Response) => {
         await redis.del(instanceId as string);
         // Remove from cache
         cache.del(instanceId as string);
-        return res.json({ success: true, message: "Un-registration successful" });
+        return res.json({
+            success: true,
+            message: "Un-registration successful",
+        });
     } catch (error) {
         console.error("Failed to remove subscription from Redis:", error);
         return res.status(500).json({
             success: false,
             message: "Failed to remove subscription from Redis",
+        });
+    }
+});
+
+app.post("/api/register-link", async (req: Request, res: Response) => {
+    const { magicLink } = req.body;
+    if (!magicLink) {
+        return res.status(400).json({
+            success: false,
+            message: "Missing magicLink",
+        });
+    }
+
+    try {
+        await redis.set(magicLink, JSON.stringify({ expired: false }), {
+            ex: 60 * 5,
+        });
+        res.json({
+            success: true,
+            message: "Magic link registered successfully",
+        });
+    } catch (error) {
+        console.error("Failed to store magic link in Redis:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to store magic link in Redis",
+        });
+    }
+});
+
+app.post("/api/check-link", async (req: Request, res: Response) => {
+    const { magicLink } = req.body;
+    if (!magicLink) {
+        return res.status(400).json({
+            success: false,
+            message: "Missing magicLink",
+        });
+    }
+
+    try {
+        const data: any = await redis.get(magicLink);
+        if (data) {
+            return res.json({
+                success: true,
+                expired: data.expired,
+            });
+        } else {
+            return res.json({ success: true, expired: true });
+        }
+    } catch (error) {
+        console.error("Failed to retrieve magic link from Redis:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to retrieve magic link from Redis",
         });
     }
 });
