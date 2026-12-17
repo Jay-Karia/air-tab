@@ -14,7 +14,7 @@ export default defineConfig({
         permissions: ["activeTab"],
         browser_specific_settings: {
             "gecko": {
-                "id": "airtab",
+                "id": "airtab.@wxt.dev",
                 "data_collection_permissions": {
                     required: ["none"]
                 }
