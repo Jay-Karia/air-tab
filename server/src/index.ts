@@ -193,7 +193,7 @@ app.post("/api/check-link", async (req: Request, res: Response) => {
 
 app.post("/api/send/:instanceId", async (req: Request, res: Response) => {
     const { instanceId } = req.params;
-    const { tabTitle, tabUrl } = req.body;
+    const { title, url } = req.body;
 
     if (!instanceId) {
         return res
@@ -205,8 +205,8 @@ app.post("/api/send/:instanceId", async (req: Request, res: Response) => {
         if (data) {
             const subscription = data.subscription;
             const payload = JSON.stringify({
-                title: tabTitle,
-                url: tabUrl,
+                title,
+                url,
             });
 
             webpush.setVapidDetails(
