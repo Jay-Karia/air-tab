@@ -8,9 +8,16 @@ import * as webpush from "web-push";
 const app: Express = express();
 const PORT = process.env.PORT || 8000;
 
-app.use(cors({
-    origin: ["http://localhost:5173", "https://air-tab.vercel.app"],
-}));
+const origins = (process.env.ALLOWED_ORIGINS ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+app.use(
+    cors({
+        origin: origins,
+    }),
+);
 
 dotenv.config();
 
@@ -214,9 +221,11 @@ app.post("/api/send/:instanceId", async (req: Request, res: Response) => {
                 process.env.VAPID_PRIVATE_KEY as string,
             );
 
-            webpush.sendNotification(subscription, JSON.stringify(payload)).catch((error) => {
-                console.error("Error sending notification:", error);
-            });
+            webpush
+                .sendNotification(subscription, JSON.stringify(payload))
+                .catch((error) => {
+                    console.error("Error sending notification:", error);
+                });
 
             return res.json({
                 success: true,
