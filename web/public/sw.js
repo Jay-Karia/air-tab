@@ -53,13 +53,11 @@ async function showTab(event) {
     let url = null;
 
     try {
-        console.log(event);
         const tab = await decrypt(event.data.json());
         if (/^https?:\/\//.test(tab.url)) {
             url = tab.url;
             title = tab.title || new URL(url).hostname;
             body = url;
-            console.log(url, title, body);
         }
     } catch (err) {
         console.error("[AirTab] could not read push", err);

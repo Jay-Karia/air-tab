@@ -63,7 +63,7 @@ export async function encryptTabData(
     if (!key) return Promise.reject("Cannot get encryption key");
 
     const rawKey = Uint8Array.from(atob(key), (c) => c.charCodeAt(0));
-    const cryptoKey = await window.crypto.subtle.importKey(
+    const cryptoKey = await crypto.subtle.importKey(
         "raw",
         rawKey,
         { name: "AES-GCM" },
@@ -71,11 +71,11 @@ export async function encryptTabData(
         ["encrypt"],
     );
 
-    const iv = window.crypto.getRandomValues(new Uint8Array(12));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
     const encoder = new TextEncoder();
     const encodedData = encoder.encode(JSON.stringify(data));
 
-    const encryptedData = await window.crypto.subtle.encrypt(
+    const encryptedData = await crypto.subtle.encrypt(
         {
             name: "AES-GCM",
             iv: iv,
