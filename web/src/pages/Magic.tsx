@@ -376,6 +376,8 @@ function Magic() {
         const existingSubscription =
             await registration.pushManager.getSubscription();
 
+        console.log(existingSubscription, applicationServerKey)
+
         if (existingSubscription) {
             const existingKey =
                 existingSubscription.options.applicationServerKey;
@@ -398,6 +400,8 @@ function Magic() {
                 console.error("Push subscription failed:", error);
                 setIsError(true);
             });
+
+        console.log("Subscription created:", subscription);
 
         // Get browser and OS details
         const { browserName, osName } = getEnvInfo();
