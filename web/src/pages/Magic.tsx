@@ -380,7 +380,6 @@ function Magic() {
                         "Failed to unsubscribe existing subscription:",
                         error,
                     );
-                    setIsError(true);
                 });
             }
         }
