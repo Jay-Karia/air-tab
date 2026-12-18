@@ -8,6 +8,10 @@ import * as webpush from "web-push";
 const app: Express = express();
 const PORT = process.env.PORT || 8000;
 
+app.use(cors({
+    origin: ["http://localhost:5173", "https://air-tab.vercel.app/"],
+}));
+
 dotenv.config();
 
 type CacheDetails = {
@@ -16,13 +20,9 @@ type CacheDetails = {
     osName?: string;
 };
 
-app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.get("/", (req: Request, res: Response) => {
-    res.send("AirTab Server is running");
-});
 
 app.post("/api/register", async (req: Request, res: Response) => {
     // Check for instanceId and subscription object
