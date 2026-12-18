@@ -1,5 +1,3 @@
-import { SITE_BASE_URL } from "@/globals";
-
 export type BrowserName =
     | "Chrome"
     | "Edge"
@@ -54,7 +52,7 @@ export async function generateMagicLink(): Promise<string> {
     const raw = await window.crypto.subtle.exportKey("raw", key);
     const base64Key = btoa(String.fromCharCode(...new Uint8Array(raw)));
 
-    const magicLink = new URL(`${SITE_BASE_URL}/magic`);
+    const magicLink = new URL(`${import.meta.env.WXT_APP_BASE_URL}magic`);
     magicLink.searchParams.set("instanceId", instanceId);
     magicLink.searchParams.set("key", base64Key);
     magicLink.searchParams.set("platform", platform);
