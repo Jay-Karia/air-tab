@@ -191,32 +191,51 @@ app.post("/api/check-link", async (req: Request, res: Response) => {
     }
 });
 
-app.post("/api/send", async (req: Request, res: Response) => {
-    webpush.setVapidDetails(
-        "mailto:jay.sanjay.karia@gmail.com",
-        process.env.VAPID_PUBLIC_KEY as string,
-        process.env.VAPID_PRIVATE_KEY as string,
-    );
+app.post("/api/send/:instanceId", async (req: Request, res: Response) => {
+    const { instanceId } = req.params;
+    const { tabTitle, tabUrl } = req.body;
 
-    const subscription = {
-        endpoint:
-            "https://updates.push.services.mozilla.com/wpush/v2/gAAAAABrJNDEikpnP4YpXPsFSTfNR8DvtgxSkbbW5UhTlmCMumnQ95ICQUYmke9NRCugR2_SwJTqH24a8CTj8F5mHEpur-HEzx0Ym49Jg6Hq7JAZhIVIPCLO2yc0ro84g5qbw6I2qfYvOPOhEzIMv7-AoZSpDeZTJ0uO53KUCmtMpt2UI85uFwQ",
-        expirationTime: null,
-        keys: {
-            auth: "Yo26FBBI65jqJDL70d6IHQ",
-            p256dh: "BJLM7iTO4gHQGUg-hJso_T2ir3lMyt_G6jMk-xx_XxTtiCDE2nYMVOnmPmP3rBDBw9SZpxvp8xrRCq7M9Veda-Q",
-        },
-    };
+    if (!instanceId) {
+        return res
+            .status(400)
+            .json({ success: false, message: "Missing instanceId" });
+    }
+    try {
+        const data: any = await redis.get(instanceId as string);
+        if (data) {
+            const subscription = data.subscription;
+            const payload = JSON.stringify({
+                title: tabTitle,
+                url: tabUrl,
+            });
 
-    webpush.sendNotification(
-        subscription,
-        JSON.stringify({
-            title: "Test Notification",
-            body: "This is a test notification from AirTab server.",
-        }),
-    );
+            webpush.setVapidDetails(
+                "mailto:jay.sanjay.karia@gmail.com",
+                process.env.VAPID_PUBLIC_KEY as string,
+                process.env.VAPID_PRIVATE_KEY as string,
+            );
 
-    return res.json({ success: true, message: "Notification sent" });
+            webpush.sendNotification(subscription, payload).catch((error) => {
+                console.error("Error sending notification:", error);
+            });
+
+            return res.json({
+                success: true,
+                message: "Notification sent successfully",
+            });
+        } else {
+            return res.status(404).json({
+                success: false,
+                message: "No subscription found for the given instanceId",
+            });
+        }
+    } catch (error) {
+        console.error("Failed to retrieve subscription from Redis:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to retrieve subscription from Redis",
+        });
+    }
 });
 
 app.listen(PORT, () => {

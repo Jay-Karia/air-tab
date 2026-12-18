@@ -23,14 +23,16 @@ import { Button } from "./ui/button";
 import { IconArrowNarrowRight } from "@tabler/icons-react";
 import { IconExclamationCircle } from "@tabler/icons-react";
 import { useAtomValue } from "jotai";
-import { connectedDeviceDetailsAtom } from "@/atoms";
-import { IconSettingsQuestion } from '@tabler/icons-react';
+import { connectedDeviceDetailsAtom, magicLinkAtom } from "@/atoms";
+import { IconSettingsQuestion } from "@tabler/icons-react";
 
 type Tab = chrome.tabs.Tab;
 
 const Connected = () => {
     const [currentTab, setCurrentTab] = useState<Tab | null>(null);
     const deviceDetails = useAtomValue(connectedDeviceDetailsAtom);
+    const magicLink = useAtomValue(magicLinkAtom);
+    const [sendTabBtnText, setSendTabBtnText] = useState("Send Tab");
 
     async function getCurrentTab() {
         const api = globalThis.browser ?? globalThis.chrome;
@@ -136,6 +138,44 @@ const Connected = () => {
             );
     }
 
+    function handleSendTab() {
+        const magicLinkUrl = new URL(magicLink);
+        const instanceId = magicLinkUrl.searchParams.get("instanceId");
+
+        if (!instanceId) {
+            console.error("Instance ID not found in magic link");
+            return;
+        }
+
+        fetch(`${import.meta.env.WXT_SERVER_BASE_URL}api/send/${instanceId}`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                title: currentTab?.title,
+                url: currentTab?.url,
+            }),
+        })
+            .then((res) => res.json())
+            .then((data) => {
+                if (data.success) {
+                    setSendTabBtnText("Sent!");
+                    setTimeout(() => {
+                        setSendTabBtnText("Send Tab");
+                    }, 3000);
+                }
+            })
+            .catch((error) => {
+                console.error("Error sending tab to server:", error);
+                setSendTabBtnText("Error Sending Tab");
+                setTimeout(() => {
+                    setSendTabBtnText("Send Tab");
+                }, 3000);
+            });
+        setSendTabBtnText("Send Tab");
+    }
+
     return (
         <Empty className="border-none w-full">
             <EmptyHeader className="w-full">
@@ -170,8 +210,15 @@ const Connected = () => {
                                     size="sm"
                                     variant="destructive"
                                     className="mt-1 w-full bg-green-300"
+                                    onClick={() => {
+                                        setSendTabBtnText("Sending...");
+                                        handleSendTab()
+                                    }}
                                 >
-                                    Send Tab <IconArrowNarrowRight size={16} />
+                                    {sendTabBtnText}
+                                    {sendTabBtnText === "Send Tab" && (
+                                        <IconArrowNarrowRight size={16} />
+                                    )}
                                 </Button>
                             </div>
                         ) : (
