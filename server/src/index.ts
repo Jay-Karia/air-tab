@@ -193,7 +193,7 @@ app.post("/api/check-link", async (req: Request, res: Response) => {
 
 app.post("/api/send/:instanceId", async (req: Request, res: Response) => {
     const { instanceId } = req.params;
-    const { title, url } = req.body;
+    const { payload } = req.body;
 
     if (!instanceId) {
         return res
@@ -204,10 +204,6 @@ app.post("/api/send/:instanceId", async (req: Request, res: Response) => {
         const data: any = await redis.get(instanceId as string);
         if (data) {
             const subscription = data.subscription;
-            const payload = JSON.stringify({
-                title,
-                url,
-            });
 
             webpush.setVapidDetails(
                 "mailto:jay.sanjay.karia@gmail.com",
@@ -215,7 +211,7 @@ app.post("/api/send/:instanceId", async (req: Request, res: Response) => {
                 process.env.VAPID_PRIVATE_KEY as string,
             );
 
-            webpush.sendNotification(subscription, payload).catch((error) => {
+            webpush.sendNotification(subscription, JSON.stringify(payload)).catch((error) => {
                 console.error("Error sending notification:", error);
             });
 

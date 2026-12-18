@@ -25,6 +25,7 @@ import { IconExclamationCircle } from "@tabler/icons-react";
 import { useAtomValue } from "jotai";
 import { connectedDeviceDetailsAtom, magicLinkAtom } from "@/atoms";
 import { IconSettingsQuestion } from "@tabler/icons-react";
+import { encryptTabData } from "@/lib/util";
 
 type Tab = chrome.tabs.Tab;
 
@@ -138,9 +139,15 @@ const Connected = () => {
             );
     }
 
-    function handleSendTab() {
+    async function handleSendTab() {
         const magicLinkUrl = new URL(magicLink);
         const instanceId = magicLinkUrl.searchParams.get("instanceId");
+        const key = magicLinkUrl.searchParams.get("key");
+
+        const encryptedTabData = await encryptTabData(key, {
+            title: currentTab?.title,
+            url: currentTab?.url,
+        });
 
         if (!instanceId) {
             console.error("Instance ID not found in magic link");
@@ -153,8 +160,7 @@ const Connected = () => {
                 "Content-Type": "application/json",
             },
             body: JSON.stringify({
-                title: currentTab?.title,
-                url: currentTab?.url,
+                payload: encryptedTabData
             }),
         })
             .then((res) => res.json())
@@ -212,7 +218,7 @@ const Connected = () => {
                                     className="mt-1 w-full bg-green-300"
                                     onClick={() => {
                                         setSendTabBtnText("Sending...");
-                                        handleSendTab()
+                                        handleSendTab();
                                     }}
                                 >
                                     {sendTabBtnText}
