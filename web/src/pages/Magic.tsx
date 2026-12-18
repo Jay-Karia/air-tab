@@ -115,7 +115,7 @@ function Magic() {
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setLoading(true);
 
-        console.log(import.meta.env.VITE_SERVER_BASE_URL)
+        console.log(import.meta.env.VITE_SERVER_BASE_URL);
 
         try {
             setInstanceId(searchParams.get("instanceId"));
@@ -353,7 +353,7 @@ function Magic() {
         // Registering service worker
         console.log("Registering service worker...");
         navigator.serviceWorker.register("/sw.js", {
-            type: "module"
+            type: "module",
         });
         const registration = await navigator.serviceWorker.ready.catch(
             (error) => {
@@ -389,20 +389,24 @@ function Magic() {
 
         // Creating push subscription
         console.log("Creating push subscription...");
-        const subscription = await registration.pushManager
-            .subscribe({
+        const subscription = await Promise.race([
+            registration.pushManager.subscribe({
                 userVisibleOnly: true,
                 applicationServerKey,
-            })
-            .then((subscription) => {
-                console.log("Push subscription created:", subscription);
-                return subscription;
-            })
-            .catch((error) => {
-                console.error("Push subscription failed:", error);
-                setIsError(true);
-            });
+            }),
+            new Promise<never>((_, reject) =>
+                setTimeout(
+                    () => reject(new Error("timed out after 15s")),
+                    15000,
+                ),
+            ),
+        ]).catch((error) => {
+            console.error("Push subscription failed:", error);
+            setIsError(true);
+            return null;
+        });
 
+        if (!subscription) return;
         console.log("Subscription created:", subscription);
 
         // Get browser and OS details
