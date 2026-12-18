@@ -314,7 +314,7 @@ function Magic() {
     async function handleConnect() {
         setIsConnecting(true);
         // Save instanceId and key to IndexedDB
-        console.log("Saving instance id and ket to indexed db...");
+        console.log("Saving instance id and key to indexed db...");
         try {
             if (!("indexedDB" in window)) {
                 console.error("This browser doesn't support IndexedDB");
@@ -349,7 +349,9 @@ function Magic() {
 
         // Registering service worker
         console.log("Registering service worker...");
-        navigator.serviceWorker.register("/sw.js");
+        navigator.serviceWorker.register("/sw.js", {
+            type: "module"
+        });
         const registration = await navigator.serviceWorker.ready.catch(
             (error) => {
                 console.error("Service worker registration failed:", error);
