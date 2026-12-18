@@ -13,8 +13,6 @@ const origins = (process.env.ALLOWED_ORIGINS ?? "")
     .map((s) => s.trim())
     .filter(Boolean);
 
-console.log(origins)
-
 app.use(
     cors({
         origin: origins,

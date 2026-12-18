@@ -424,7 +424,13 @@ function Magic() {
                 return res.json();
             })
             .then((data) => {
-                console.log(data.message);
+                if (!data.success) {
+                    console.error(
+                        "Failed to register subscription on server:",
+                        data.message,
+                    );
+                    setIsError(true);
+                }
             })
             .catch((error) => {
                 console.error(
