@@ -24,7 +24,7 @@ Send tabs **to any** browser on **any** device. <br>
 ### From unpacked extension
 <i>ℹ️ You do not need any other setup, just download and load the unpacked extension </i>
 
-Download the latest release from the [Releases]() page and load the unpacked extension in your browser.
+Download the latest release from the [Releases](https://github.com/Jay-Karia/air-tab/releases) page and load the unpacked extension in your browser.
 
 ### From source
 
