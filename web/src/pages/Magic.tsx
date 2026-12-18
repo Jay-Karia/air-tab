@@ -370,16 +370,11 @@ function Magic() {
             return;
         }
 
-        // Creating push subscription
-        console.log("Creating push subscription...");
         const applicationServerKey = import.meta.env.VITE_VAPID_PUBLIC_KEY;
         const existingSubscription =
             await registration.pushManager.getSubscription();
 
-        console.log(existingSubscription, applicationServerKey)
-
         if (existingSubscription) {
-            console.log("here")
             const existingKey =
                 existingSubscription.options.applicationServerKey;
             if (existingKey && !checkKeys(existingKey, applicationServerKey)) {
@@ -392,6 +387,8 @@ function Magic() {
             }
         }
 
+        // Creating push subscription
+        console.log("Creating push subscription...");
         const subscription = await registration.pushManager
             .subscribe({
                 userVisibleOnly: true,
