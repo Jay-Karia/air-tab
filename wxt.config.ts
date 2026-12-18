@@ -10,7 +10,7 @@ export default defineConfig({
     },
     manifest: {
         name: "AirTab",
-        host_permissions: ["http://localhost:8000/*"],
+        host_permissions: ["http://localhost:8000/*", "https://air-tab.onrender.com/*"],
         permissions: ["activeTab"],
         browser_specific_settings: {
             "gecko": {
@@ -26,9 +26,5 @@ export default defineConfig({
         build: {
             sourcemap: true,
         },
-        server: {
-            host: "localhost",
-            port: 8000,
-        }
     }),
 });

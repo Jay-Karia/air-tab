@@ -9,7 +9,7 @@ const app: Express = express();
 const PORT = process.env.PORT || 8000;
 
 app.use(cors({
-    origin: ["http://localhost:5173", "https://air-tab.vercel.app/"],
+    origin: ["http://localhost:5173", "https://air-tab.vercel.app"],
 }));
 
 dotenv.config();
