@@ -11,7 +11,7 @@ import {
     CardTitle,
     CardContent,
 } from "../components/ui/card.tsx";
-import Scanner from "../../../components/Scanner.tsx";
+import Scanner from "../components/ui/Scanner.tsx";
 
 import { FcGoogle } from "react-icons/fc";
 import { FaFirefoxBrowser } from "react-icons/fa";
