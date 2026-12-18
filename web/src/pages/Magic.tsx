@@ -114,6 +114,9 @@ function Magic() {
     useEffect(() => {
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setLoading(true);
+
+        console.log(import.meta.env.VITE_SERVER_BASE_URL)
+
         try {
             setInstanceId(searchParams.get("instanceId"));
             setKey(searchParams.get("key"));
