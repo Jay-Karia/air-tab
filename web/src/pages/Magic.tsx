@@ -379,6 +379,7 @@ function Magic() {
         console.log(existingSubscription, applicationServerKey)
 
         if (existingSubscription) {
+            console.log("here")
             const existingKey =
                 existingSubscription.options.applicationServerKey;
             if (existingKey && !checkKeys(existingKey, applicationServerKey)) {
@@ -395,6 +396,10 @@ function Magic() {
             .subscribe({
                 userVisibleOnly: true,
                 applicationServerKey,
+            })
+            .then((subscription) => {
+                console.log("Push subscription created:", subscription);
+                return subscription;
             })
             .catch((error) => {
                 console.error("Push subscription failed:", error);
