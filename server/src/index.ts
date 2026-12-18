@@ -23,6 +23,9 @@ type CacheDetails = {
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+app.get("/", (req: Request, res: Response) => {
+    res.send("Server is running");
+});
 
 app.post("/api/register", async (req: Request, res: Response) => {
     // Check for instanceId and subscription object
