@@ -19,7 +19,9 @@ Send tabs **to any** browser on **any** device. <br>
 
 ## Installation
 
-<i>⚠️ Currently the extension is not published to any browser extension store. You can install it manually by following the instructions below.</i>
+<i>⚠️ Currently the extension is only published to Firefox. You can install it manually by following the instructions below.</i>
+
+- **Firefox**: https://addons.mozilla.org/en-US/firefox/addon/airtab/
 
 ### From unpacked extension
 <i>ℹ️ You do not need any other setup, just download and load the unpacked extension </i>
