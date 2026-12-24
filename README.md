@@ -70,3 +70,7 @@ Download the latest release from the [Releases](https://github.com/Jay-Karia/air
 8. Load the extension in your browser:
    - For Chrome: Go to `chrome://extensions/`, enable "Developer mode", click "Load unpacked", and select the `dist/chrome` folder.
    - For Firefox: Go to `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on", and select the `dist/firefox/manifest.json` file.
+
+**VITE_APP_BASE_URL**: https://air-tab.vercel.app/
+<br />
+**VITE_SERVER_BASE_URL**: https://air-tab.onrender.com/
