@@ -74,3 +74,7 @@ Download the latest release from the [Releases](https://github.com/Jay-Karia/air
 **VITE_APP_BASE_URL**: https://air-tab.vercel.app/
 <br />
 **VITE_SERVER_BASE_URL**: https://air-tab.onrender.com/
+
+## Limitation
+
+Cannot send notifications to iOS devices
